@@ -1,0 +1,20 @@
+# OS / editor
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.swp
+
+# Logs and temp
+*.log
+*.tmp
+.cache/
+
+# Local environment / secrets (never commit)
+.env
+.env.*
+
+# Dependencies (none are required for this project)
+node_modules/

@@ -1,0 +1,88 @@
+/* ==========================================================================
+   Repair Clinic | Motion
+   Only transform / opacity / clip-path are animated (no layout shifts).
+   Everything is disabled under prefers-reduced-motion.
+   ========================================================================== */
+
+@keyframes rc-rise {
+  from { opacity: 0; transform: translate3d(0, 18px, 0); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Hero photo: fade only. No scale or drift, so a small source image is never magnified further. */
+@keyframes rc-hero-in {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+@keyframes rc-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(.96); }
+  100% { transform: scale(1); }
+}
+
+@keyframes rc-pin {
+  0%   { box-shadow: 0 0 0 0 rgba(200, 121, 65, .55); }
+  70%  { box-shadow: 0 0 0 7px rgba(200, 121, 65, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(200, 121, 65, 0); }
+}
+
+/* Hero: staggered entrance ------------------------------------------------ */
+[data-hero-item] {
+  animation: rc-rise 700ms var(--rc-ease) both;
+  animation-delay: calc(120ms + var(--i, 0) * 90ms);
+}
+.hero__image {
+  animation: rc-hero-in 1200ms var(--rc-ease) both;
+}
+
+/* Scroll reveals (only hidden when JS is available) ----------------------- */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 650ms var(--rc-ease), transform 650ms var(--rc-ease);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+/* After revealing, restore the card's own hover transitions */
+.js .appliance-tile[data-reveal].is-revealed,
+.js .service-card[data-reveal].is-revealed { transition-delay: 0ms; }
+.js .appliance-tile[data-reveal].is-revealed {
+  transition: border-color var(--rc-mid) var(--rc-ease), box-shadow var(--rc-mid) var(--rc-ease),
+              transform var(--rc-mid) var(--rc-ease), background-color var(--rc-mid) ease;
+}
+.js .service-card[data-reveal].is-revealed {
+  transition: transform var(--rc-mid) var(--rc-ease), box-shadow var(--rc-mid) var(--rc-ease), border-color var(--rc-mid) ease;
+}
+
+/* Appliance selection feedback */
+.appliance-tile.is-popping { animation: rc-pop 320ms var(--rc-ease); }
+
+/* Map pins: gentle pulse once visible */
+.coverage__map .map-pin::before { animation: rc-pin 2.4s ease-out infinite; }
+.coverage__map .map-pin:nth-of-type(2n)::before { animation-delay: .6s; }
+.coverage__map .map-pin:nth-of-type(3n)::before { animation-delay: 1.2s; }
+
+/* Sticky mobile CTA slide */
+.mobile-cta { transition: transform 360ms var(--rc-ease), opacity 360ms ease; }
+
+/* Reduced motion ---------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    animation-delay: 0ms !important;
+    transition-duration: .01ms !important;
+    transition-delay: 0ms !important;
+  }
+  .js [data-reveal] { opacity: 1; transform: none; }
+  .hero__image { animation: none; }
+  .service-card:hover,
+  .appliance-tile:hover,
+  .service-card:hover .service-card__media img,
+  .why__figure:hover img { transform: none; }
+}

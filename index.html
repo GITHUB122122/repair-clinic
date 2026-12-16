@@ -1,0 +1,750 @@
+<!DOCTYPE html>
+<html lang="nl-BE" class="no-js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Repair Clinic | Witgoed herstelling aan huis in heel België</title>
+  <meta name="description" content="Repair Clinic herstelt wasmachines, droogkasten, vaatwassers, koelkasten, ovens en kookplaten aan huis in heel België. Plan eenvoudig online of telefonisch een afspraak.">
+  <meta name="theme-color" content="#24272B">
+  <link rel="icon" href="assets/images/logo-mark.svg" type="image/svg+xml">
+
+  <!-- Progressive enhancement flag: lets CSS hide scroll-reveal elements only when JS runs. -->
+  <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
+
+  <link rel="preload" href="assets/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/images/photos/hero-technician.webp" as="image" fetchpriority="high">
+
+  <!-- Vendor (local copies, no CDN) -->
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+
+  <!-- Project styles -->
+  <link rel="stylesheet" href="assets/css/style.css">
+  <link rel="stylesheet" href="assets/css/animations.css">
+  <link rel="stylesheet" href="assets/css/responsive.css">
+</head>
+<body>
+
+  <a class="skip-link" href="#main">Naar de inhoud</a>
+
+  <!-- =====================================================================
+       SECTION: Top contact bar  (Blade: partials/topbar.blade.php)
+       Dynamic: company email + phone (config/settings)
+       ===================================================================== -->
+  <div class="topbar">
+    <div class="container container-wide d-flex align-items-center justify-content-between">
+      <ul class="topbar__list">
+        <li>
+          <a href="mailto:info@repair-clinic.be" class="topbar__link">
+            <i class="bi bi-envelope-fill" aria-hidden="true"></i>
+            <span>info@repair-clinic.be</span>
+          </a>
+        </li>
+        <li>
+          <a href="tel:+32493821250" class="topbar__link">
+            <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+            <span>+32 493 82 12 50</span>
+          </a>
+        </li>
+      </ul>
+      <div class="topbar__end">
+        <!-- DEMO HELPER: highlights content awaiting client approval. Remove before go-live. -->
+        <button type="button" class="verify-toggle" data-verify-toggle aria-pressed="false" title="Markering van inhoud die nog bevestigd moet worden">
+          <i class="bi bi-patch-question" aria-hidden="true"></i>
+          <span>Te bevestigen inhoud</span>
+        </button>
+        <span class="flag-be" role="img" aria-label="Actief in België"></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- =====================================================================
+       SECTION: Header / navigation  (Blade: partials/header.blade.php)
+       ===================================================================== -->
+  <header class="site-header" id="top">
+    <nav class="container container-wide site-header__inner" aria-label="Hoofdnavigatie">
+      <a class="brand" href="#top" aria-label="Repair Clinic, naar boven">
+        <img class="brand__mark" src="assets/images/logo-mark.svg" alt="" width="44" height="44">
+        <span class="brand__text">
+          <span class="brand__name">Repair Clinic</span>
+          <span class="brand__tag">Witgoed herstelservice<br>voor u in heel België</span>
+        </span>
+      </a>
+
+      <ul class="main-nav d-none d-xl-flex">
+        <li><a href="#dienst-wasmachine">Wasmachine</a></li>
+        <li><a href="#dienst-wasmachine">Droogkast</a></li>
+        <li><a href="#dienst-vaatwasser">Vaatwasser</a></li>
+        <li><a href="#dienst-koelkast">Koelkast</a></li>
+        <li><a href="#dienst-kookplaat">Oven &amp; Kookplaat</a></li>
+        <li><a href="#werkwijze">Hoe het werkt</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+
+      <div class="site-header__actions">
+        <button type="button" class="btn-rc btn-rc--primary btn-rc--sm d-none d-sm-inline-flex" data-bs-toggle="modal" data-bs-target="#bookingModal">
+          Afspraak maken <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+        <a class="header-phone" href="tel:+32493821250" aria-label="Bel +32 493 82 12 50">
+          <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+          <span class="d-none d-md-inline">+32 493 82 12 50</span>
+          <span class="visually-hidden d-md-none">Bel +32 493 82 12 50</span>
+        </a>
+        <button class="nav-toggle d-xl-none" type="button" data-bs-toggle="offcanvas" data-bs-target="#mobileNav" aria-controls="mobileNav" aria-label="Menu openen">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Mobile navigation (Bootstrap offcanvas) -->
+  <div class="offcanvas offcanvas-end mobile-nav" tabindex="-1" id="mobileNav" aria-labelledby="mobileNavLabel">
+    <div class="offcanvas-header">
+      <p class="offcanvas-title h5" id="mobileNavLabel">Menu</p>
+      <button type="button" class="mobile-nav__close" data-bs-dismiss="offcanvas" aria-label="Menu sluiten"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul class="mobile-nav__list">
+        <li><a href="#dienst-wasmachine">Wasmachine</a></li>
+        <li><a href="#dienst-wasmachine">Droogkast</a></li>
+        <li><a href="#dienst-vaatwasser">Vaatwasser</a></li>
+        <li><a href="#dienst-koelkast">Koelkast</a></li>
+        <li><a href="#dienst-kookplaat">Oven &amp; Kookplaat</a></li>
+        <li><a href="#werkwijze">Hoe het werkt</a></li>
+        <li><a href="#tarieven">Tarieven</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+      <div class="mobile-nav__footer">
+        <button type="button" class="btn-rc btn-rc--primary w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
+          <i class="bi bi-calendar3" aria-hidden="true"></i> Afspraak maken
+        </button>
+        <a class="btn-rc btn-rc--ghost-dark w-100" href="tel:+32493821250"><i class="bi bi-telephone-fill" aria-hidden="true"></i> +32 493 82 12 50</a>
+        <a class="mobile-nav__mail" href="mailto:info@repair-clinic.be">info@repair-clinic.be</a>
+      </div>
+    </div>
+  </div>
+
+  <main id="main">
+
+    <!-- ===================================================================
+         SECTION: Hero  (Blade: sections/hero.blade.php)
+         =================================================================== -->
+    <section class="hero" aria-labelledby="hero-title">
+      <!-- Full-bleed background photo + charcoal overlay -->
+      <div class="hero__media" aria-hidden="true">
+        <img class="hero__image" src="assets/images/photos/hero-technician.webp" width="654" height="554"
+             alt="" fetchpriority="high" decoding="async">
+      </div>
+
+      <div class="container container-wide hero__container">
+        <div class="hero__content">
+          <p class="hero__badge" data-hero-item style="--i:0" data-verify="Erkenning of certificering bevestigen">
+            <span class="flag-be flag-be--sm" aria-hidden="true"></span> Erkend hersteller in heel België
+          </p>
+          <h1 class="hero__title" id="hero-title" data-hero-item style="--i:1">
+            Vakkundige witgoed <span class="text-accent">herstellingen</span> aan huis in België
+          </h1>
+          <p class="hero__lead" data-hero-item style="--i:2">
+            Snel, betrouwbaar en transparant. Wij herstellen alle merken witgoed direct bij u thuis.
+          </p>
+          <div class="hero__actions" data-hero-item style="--i:3">
+            <button type="button" class="btn-rc btn-rc--primary" data-bs-toggle="modal" data-bs-target="#bookingModal">
+              <i class="bi bi-calendar3" aria-hidden="true"></i> Afspraak inplannen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+            </button>
+            <a class="btn-rc btn-rc--outline-light" href="#tarieven">Bekijk tarieven</a>
+          </div>
+          <ul class="hero__meta" data-hero-item style="--i:4">
+            <li data-verify="Score en aantal reviews op Google bevestigen">
+              <i class="bi bi-star-fill text-star" aria-hidden="true"></i>
+              <span><strong>4.9</strong> / 5 (82+ reviews)</span>
+            </li>
+            <li data-verify="Garantietermijn bevestigen">
+              <i class="bi bi-check2 text-accent" aria-hidden="true"></i>
+              <span>12 maanden garantie op herstellingen</span>
+            </li>
+          </ul>
+          <!-- Accessible pause control for the service carousel (WCAG 2.2.2). Outside the card, hidden until keyboard focus. -->
+          <button type="button" class="hero__pause visually-hidden-focusable" data-hero-toggle aria-pressed="false" aria-label="Automatisch wisselen pauzeren">Pauzeren</button>
+        </div>
+
+        <!-- Floating glass service carousel (autoplay, swipe/drag, indicators). Logic: initHeroServices() in main.js.
+             Dynamic: one slide per appliance; data-appliance must match the booking <select> values. -->
+        <div class="hero-services" data-hero-services data-hero-item style="--i:5"
+             role="region" aria-roledescription="carrousel" aria-label="Onze herstellingen">
+          <div class="hero-services__head">
+            <p class="hero-services__eyebrow">Wij herstellen</p>
+          </div>
+          <div class="hero-services__viewport" data-hero-viewport>
+            <div class="hero-services__track" data-hero-track aria-live="off">
+              <div class="hero-services__slide" role="group" aria-roledescription="dia" aria-label="1 van 5">
+                <button type="button" class="hero-service" data-appliance="wasmachine">
+                  <span class="hero-service__icon"><img src="assets/images/appliances/washing-machine.webp" alt="" width="54" height="54"></span>
+                  <span class="hero-service__body">
+                    <span class="hero-service__title">Wasmachines</span>
+                    <span class="hero-service__text">Lekken, trommel, pomp of foutcodes.</span>
+                    <span class="hero-service__cta"><i class="bi bi-calendar3" aria-hidden="true"></i> Herstelling aanvragen</span>
+                  </span>
+                </button>
+              </div>
+              <div class="hero-services__slide" role="group" aria-roledescription="dia" aria-label="2 van 5">
+                <button type="button" class="hero-service" data-appliance="droogkast">
+                  <span class="hero-service__icon"><img src="assets/images/appliances/dryer.webp" alt="" width="54" height="54"></span>
+                  <span class="hero-service__body">
+                    <span class="hero-service__title">Droogkasten</span>
+                    <span class="hero-service__text">Droogt niet meer, blijft koud of maakt lawaai.</span>
+                    <span class="hero-service__cta"><i class="bi bi-calendar3" aria-hidden="true"></i> Herstelling aanvragen</span>
+                  </span>
+                </button>
+              </div>
+              <div class="hero-services__slide" role="group" aria-roledescription="dia" aria-label="3 van 5">
+                <button type="button" class="hero-service" data-appliance="vaatwasser">
+                  <span class="hero-service__icon"><img src="assets/images/appliances/dishwasher.webp" alt="" width="54" height="54"></span>
+                  <span class="hero-service__body">
+                    <span class="hero-service__title">Vaatwassers</span>
+                    <span class="hero-service__text">Waterafvoer, verwarming en lekken.</span>
+                    <span class="hero-service__cta"><i class="bi bi-calendar3" aria-hidden="true"></i> Herstelling aanvragen</span>
+                  </span>
+                </button>
+              </div>
+              <div class="hero-services__slide" role="group" aria-roledescription="dia" aria-label="4 van 5">
+                <button type="button" class="hero-service" data-appliance="koelkast">
+                  <span class="hero-service__icon"><img src="assets/images/appliances/fridge.webp" alt="" width="54" height="54"></span>
+                  <span class="hero-service__body">
+                    <span class="hero-service__title">Koelkasten en diepvriezers</span>
+                    <span class="hero-service__text">Koelt onvoldoende, ijsvorming of lawaai.</span>
+                    <span class="hero-service__cta"><i class="bi bi-calendar3" aria-hidden="true"></i> Herstelling aanvragen</span>
+                  </span>
+                </button>
+              </div>
+              <div class="hero-services__slide" role="group" aria-roledescription="dia" aria-label="5 van 5">
+                <button type="button" class="hero-service" data-appliance="oven-kookplaat">
+                  <span class="hero-service__icon"><img src="assets/images/appliances/oven.webp" alt="" width="54" height="54"></span>
+                  <span class="hero-service__body">
+                    <span class="hero-service__title">Ovens en kookplaten</span>
+                    <span class="hero-service__text">Verwarmt niet, defecte zones of elektronica.</span>
+                    <span class="hero-service__cta"><i class="bi bi-calendar3" aria-hidden="true"></i> Herstelling aanvragen</span>
+                  </span>
+                </button>
+              </div>
+            </div>
+          </div>
+          <div class="hero-services__dots" role="group" aria-label="Kies een dienst">
+              <button type="button" class="hero-services__dot" data-hero-dot="0" aria-label="Toon Wasmachines"><span></span></button>
+              <button type="button" class="hero-services__dot" data-hero-dot="1" aria-label="Toon Droogkasten"><span></span></button>
+              <button type="button" class="hero-services__dot" data-hero-dot="2" aria-label="Toon Vaatwassers"><span></span></button>
+              <button type="button" class="hero-services__dot" data-hero-dot="3" aria-label="Toon Koelkasten en diepvriezers"><span></span></button>
+              <button type="button" class="hero-services__dot" data-hero-dot="4" aria-label="Toon Ovens en kookplaten"><span></span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: Appliance selector  (Blade: sections/appliance-selector.blade.php)
+         Dynamic: appliance list (value must match booking <select> options)
+         =================================================================== -->
+    <section class="section section--cream selector" id="toestellen" aria-labelledby="selector-title">
+      <div class="container">
+        <header class="section-head text-center" data-reveal>
+          <h2 class="section-title" id="selector-title">Welk toestel wilt u laten herstellen?</h2>
+          <p class="section-sub">Selecteer uw toestel en plan direct een afspraak</p>
+        </header>
+
+        <div class="appliance-grid" role="group" aria-label="Kies uw toestel" data-appliance-selector>
+          <button type="button" class="appliance-tile" data-appliance="wasmachine" aria-pressed="false" data-reveal style="--reveal-delay:0ms">
+            <img src="assets/images/appliances/washing-machine.webp" alt="" width="54" height="54" loading="lazy">
+            <span>Wasmachine</span>
+          </button>
+          <button type="button" class="appliance-tile" data-appliance="droogkast" aria-pressed="false" data-reveal style="--reveal-delay:60ms">
+            <img src="assets/images/appliances/dryer.webp" alt="" width="54" height="54" loading="lazy">
+            <span>Droogkast</span>
+          </button>
+          <button type="button" class="appliance-tile" data-appliance="vaatwasser" aria-pressed="false" data-reveal style="--reveal-delay:120ms">
+            <img src="assets/images/appliances/dishwasher.webp" alt="" width="54" height="54" loading="lazy">
+            <span>Vaatwasser</span>
+          </button>
+          <button type="button" class="appliance-tile" data-appliance="koelkast" aria-pressed="false" data-reveal style="--reveal-delay:180ms">
+            <img src="assets/images/appliances/fridge.webp" alt="" width="54" height="54" loading="lazy">
+            <span>Koelkast</span>
+          </button>
+          <button type="button" class="appliance-tile" data-appliance="oven-kookplaat" aria-pressed="false" data-reveal style="--reveal-delay:240ms">
+            <img src="assets/images/appliances/oven.webp" alt="" width="54" height="54" loading="lazy">
+            <span>Oven &amp; Kookplaat</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: Services grid  (Blade: sections/services.blade.php)
+         Dynamic: service cards (title, short text, image, appliance key)
+         =================================================================== -->
+    <section class="section services" id="diensten" aria-label="Onze herstellingen">
+      <div class="container">
+        <div class="services-grid">
+          <article class="service-card service-card--feature" id="dienst-wasmachine" data-reveal>
+            <div class="service-card__media">
+              <img src="assets/images/photos/service-washer-dryer.webp" width="438" height="180" loading="lazy" decoding="async"
+                   alt="Technicus controleert de trommel van een wasmachine">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Wasmachine &amp; Droogkast herstelling</h3>
+              <p class="service-card__text">Lekken, trommel, pomp, verwarming of foutcodes</p>
+              <button type="button" class="service-card__link stretched-link" data-bs-toggle="modal" data-bs-target="#bookingModal" data-appliance="wasmachine">
+                Herstelling aanvragen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card service-card--wide" id="dienst-vaatwasser" data-reveal style="--reveal-delay:80ms">
+            <div class="service-card__body">
+              <h3 class="service-card__title">Vaatwasser herstelling</h3>
+              <p class="service-card__text">Waterafvoer, verwarming &amp; lekken</p>
+              <button type="button" class="service-card__link stretched-link" data-bs-toggle="modal" data-bs-target="#bookingModal" data-appliance="vaatwasser">
+                Herstelling aanvragen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+            <div class="service-card__media">
+              <img src="assets/images/photos/service-dishwasher.webp" width="208" height="91" loading="lazy" decoding="async"
+                   alt="Geopende inbouwvaatwasser in een witte keuken">
+            </div>
+          </article>
+
+          <article class="service-card service-card--compact" id="dienst-koelkast" data-reveal style="--reveal-delay:140ms">
+            <div class="service-card__media">
+              <img src="assets/images/photos/service-fridge.webp" width="205" height="86" loading="lazy" decoding="async"
+                   alt="Technicus herstelt een geopende koelkast">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Koelkast &amp; Diepvries</h3>
+              <button type="button" class="service-card__link stretched-link" data-bs-toggle="modal" data-bs-target="#bookingModal" data-appliance="koelkast">
+                Herstelling aanvragen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+
+          <article class="service-card service-card--compact" id="dienst-kookplaat" data-reveal style="--reveal-delay:200ms">
+            <div class="service-card__media">
+              <img src="assets/images/photos/service-hob.webp" width="206" height="86" loading="lazy" decoding="async"
+                   alt="Herstelling van een inductiekookplaat">
+            </div>
+            <div class="service-card__body">
+              <h3 class="service-card__title">Kookplaat herstelling</h3>
+              <button type="button" class="service-card__link stretched-link" data-bs-toggle="modal" data-bs-target="#bookingModal" data-appliance="oven-kookplaat">
+                Herstelling aanvragen <i class="bi bi-arrow-right" aria-hidden="true"></i>
+              </button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: How it works  (Blade: sections/how-it-works.blade.php)
+         =================================================================== -->
+    <section class="section section--dark steps" id="werkwijze" aria-labelledby="steps-title">
+      <div class="container">
+        <h2 class="section-title section-title--accent text-center" id="steps-title" data-reveal>Hoe werkt Repair Clinic?</h2>
+        <ol class="steps-list">
+          <li class="step" data-reveal style="--reveal-delay:0ms">
+            <span class="step__icon" aria-hidden="true"><i class="bi bi-calendar3"></i></span>
+            <div>
+              <h3 class="step__title">1. Afspraak plannen</h3>
+              <p class="step__text">Online of telefonisch in 2 minuten.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal style="--reveal-delay:120ms">
+            <span class="step__icon" aria-hidden="true"><i class="bi bi-search"></i></span>
+            <div>
+              <h3 class="step__title">2. Diagnose aan huis</h3>
+              <p class="step__text">Ervaren technieker ter plaatse met heldere prijs.</p>
+            </div>
+          </li>
+          <li class="step" data-reveal style="--reveal-delay:240ms">
+            <span class="step__icon" aria-hidden="true"><i class="bi bi-tools"></i></span>
+            <div>
+              <h3 class="step__title">3. Directe reparatie</h3>
+              <p class="step__text" data-verify="Originele onderdelen en garantietermijn bevestigen">Reparatie met originele onderdelen &amp; 12 mnd garantie.</p>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: Why choose us  (Blade: sections/why-us.blade.php)
+         =================================================================== -->
+    <section class="section section--cream why" id="waarom" aria-labelledby="why-title">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6" data-reveal>
+            <figure class="why__figure">
+              <img src="assets/images/photos/why-technician-customer.webp" width="433" height="218" loading="lazy" decoding="async"
+                   alt="Technicus met gereedschapskoffer bespreekt de herstelling met een klant in haar keuken">
+            </figure>
+          </div>
+          <div class="col-lg-6" data-reveal style="--reveal-delay:100ms">
+            <h2 class="section-title" id="why-title">Waarom kiezen voor Repair Clinic?</h2>
+            <ul class="check-list">
+              <li data-verify="Certificering bevestigen"><i class="bi bi-check-circle" aria-hidden="true"></i> Gecertificeerde technici</li>
+              <li><i class="bi bi-check-circle" aria-hidden="true"></i> Actief in heel België</li>
+              <li data-verify="Voorrijkost bevestigen"><i class="bi bi-check-circle" aria-hidden="true"></i> Vaste voorrijkost €60</li>
+              <li data-verify="Garantietermijn bevestigen"><i class="bi bi-check-circle" aria-hidden="true"></i> Tot 12 maanden garantie</li>
+              <li data-verify="Gebruik van originele onderdelen bevestigen"><i class="bi bi-check-circle" aria-hidden="true"></i> Originele wisselstukken</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: Reviews carousel  (Blade: sections/reviews.blade.php)
+         Dynamic: reviews collection (Google Reviews API or CMS).
+         PLACEHOLDER: the three reviews below come from the design mock-up
+         and must be replaced with real, verifiable customer reviews.
+         =================================================================== -->
+    <section class="section reviews" id="reviews" aria-labelledby="reviews-title">
+      <div class="container">
+        <div class="reviews__head" data-reveal>
+          <h2 class="section-title mb-0" id="reviews-title">Wat onze klanten vertellen</h2>
+          <p class="reviews__rating" data-verify="Score op Google bevestigen">
+            <i class="bi bi-star-fill text-star" aria-hidden="true"></i> Google Rating 4.9/5
+          </p>
+        </div>
+
+        <div class="review-carousel" data-carousel data-reveal style="--reveal-delay:80ms"
+             role="region" aria-roledescription="carrousel" aria-label="Klantenreviews">
+          <button type="button" class="carousel-btn carousel-btn--prev" data-carousel-prev aria-label="Vorige review">
+            <i class="bi bi-chevron-left" aria-hidden="true"></i>
+          </button>
+          <ul class="review-track" data-carousel-track tabindex="0" aria-label="Reviews, gebruik de pijltjestoetsen om te scrollen">
+            <li class="review-card" aria-roledescription="dia" aria-label="Review 1 van 3">
+              <span class="review-card__stars" role="img" aria-label="5 van 5 sterren"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+              <blockquote class="review-card__quote">Wasmachine direct hersteld. Vriendelijke man, heel transparant over de kosten!</blockquote>
+              <p class="review-card__author">Marc D., Antwerpen</p>
+              <span class="placeholder-tag">Voorbeeldreview</span>
+            </li>
+            <li class="review-card" aria-roledescription="dia" aria-label="Review 2 van 3">
+              <span class="review-card__stars" role="img" aria-label="5 van 5 sterren"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+              <blockquote class="review-card__quote">Snel ter plaatse in Gent. Mijn vaatwasser werkt weer perfect. Aanrader!</blockquote>
+              <p class="review-card__author">Sophie V., Gent</p>
+              <span class="placeholder-tag">Voorbeeldreview</span>
+            </li>
+            <li class="review-card" aria-roledescription="dia" aria-label="Review 3 van 3">
+              <span class="review-card__stars" role="img" aria-label="5 van 5 sterren"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span>
+              <blockquote class="review-card__quote">Goede service en eerlijk advies. Geen verborgen kosten. Top bedrijf.</blockquote>
+              <p class="review-card__author">Jan K., Brussel</p>
+              <span class="placeholder-tag">Voorbeeldreview</span>
+            </li>
+          </ul>
+          <button type="button" class="carousel-btn carousel-btn--next" data-carousel-next aria-label="Volgende review">
+            <i class="bi bi-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: Coverage + FAQ  (Blade: sections/coverage-faq.blade.php)
+         Dynamic: city list, FAQ items
+         =================================================================== -->
+    <section class="section section--dark coverage-faq" id="faq" aria-label="Werkgebied en veelgestelde vragen">
+      <div class="container">
+        <div class="row gx-4 gy-5 align-items-center">
+          <div class="col-lg-6" data-reveal>
+            <div class="coverage">
+              <div class="coverage__text">
+                <h2 class="section-title section-title--light">Actief in heel België</h2>
+                <p class="coverage__label" data-verify="Dekking per provincie bevestigen">Herstellers in elke provincie:</p>
+                <ul class="city-list">
+                  <li>Antwerpen</li><li>Gent</li><li>Brussel</li><li>Leuven</li><li>Brugge</li>
+                  <li>Hasselt</li><li>Kortrijk</li><li>Luik</li><li>Namen</li><li>Mechelen</li>
+                </ul>
+              </div>
+              <div class="coverage__map">
+                <img src="assets/images/belgium-provinces.svg" width="275" height="225" loading="lazy"
+                     alt="Kaart van België met de steden waar Repair Clinic actief is">
+                <!-- City markers: left/top in % of the map image -->
+                <span class="map-pin" style="left:48.6%;top:16.7%">Antwerpen</span>
+                <span class="map-pin map-pin--left" style="left:20%;top:17.1%">Brugge</span>
+                <span class="map-pin map-pin--below" style="left:31.9%;top:24.5%">Gent</span>
+                <span class="map-pin map-pin--dot" style="left:50.4%;top:25.8%">Mechelen</span>
+                <span class="map-pin map-pin--left" style="left:20.9%;top:35.1%">Kortrijk</span>
+                <span class="map-pin map-pin--below" style="left:47.4%;top:34.1%">Brussel</span>
+                <span class="map-pin" style="left:55.9%;top:32.7%">Leuven</span>
+                <span class="map-pin" style="left:71.2%;top:30.3%">Hasselt</span>
+                <span class="map-pin" style="left:77.2%;top:44.3%">Luik</span>
+                <span class="map-pin map-pin--below" style="left:60%;top:52.1%">Namen</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="col-lg-6" data-reveal style="--reveal-delay:100ms">
+            <h2 class="section-title section-title--light">Veelgestelde vragen</h2>
+            <div class="accordion faq" id="faqAccordion">
+              <div class="accordion-item" id="tarieven">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq1" aria-expanded="false" aria-controls="faq1">
+                    Wat kost een witgoed herstelling?
+                  </button>
+                </h3>
+                <div id="faq1" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" data-verify="Tarieven bevestigen">
+                    U betaalt een vaste voorrijkost vanaf €60. Ter plaatse stelt de technieker een diagnose en krijgt u een duidelijke prijs voor de herstelling, nog voor er gestart wordt. Zo weet u altijd vooraf waar u aan toe bent.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq2" aria-expanded="false" aria-controls="faq2">
+                    Hoe snel kan er een technieker langskomen?
+                  </button>
+                </h3>
+                <div id="faq2" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" data-verify="Planning en wachttijden bevestigen">
+                    Dat hangt af van uw regio en de planning. Bij uw aanvraag bekijken we samen het eerst mogelijke moment. Voor dringende gevallen belt u ons best rechtstreeks op <a href="tel:+32493821250">+32 493 82 12 50</a>.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item" id="garantie">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq3" aria-expanded="false" aria-controls="faq3">
+                    Krijg ik garantie op de reparatie?
+                  </button>
+                </h3>
+                <div id="faq3" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" data-verify="Garantievoorwaarden bevestigen">
+                    Ja. Op uitgevoerde herstellingen krijgt u tot 12 maanden garantie. De exacte voorwaarden vindt u terug op uw factuur.
+                  </div>
+                </div>
+              </div>
+              <div class="accordion-item">
+                <h3 class="accordion-header">
+                  <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#faq4" aria-expanded="false" aria-controls="faq4">
+                    Welke merken herstellen jullie?
+                  </button>
+                </h3>
+                <div id="faq4" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                  <div class="accordion-body" data-verify="Ondersteunde merken bevestigen">
+                    Wij herstellen witgoed van alle gangbare merken. Twijfelt u over uw toestel? Vermeld het merk en type in uw aanvraag, dan bekijken we het voor u.
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================
+         SECTION: CTA banner  (Blade: sections/cta-banner.blade.php)
+         =================================================================== -->
+    <section class="cta-banner" aria-labelledby="cta-title">
+      <svg class="cta-banner__lines" viewBox="0 0 1440 180" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <path d="M-40 150 C 220 40, 420 10, 640 -20" />
+        <path d="M980 200 C 1150 120, 1300 60, 1500 40" />
+        <path d="M1040 210 C 1200 140, 1340 100, 1500 95" />
+      </svg>
+      <div class="container text-center position-relative" data-reveal>
+        <h2 class="cta-banner__title" id="cta-title">Toestel defect? Plan direct uw afspraak aan huis</h2>
+        <p class="cta-banner__text">Binnen 2 minuten online geregeld of telefonisch via <a href="tel:+32493821250">+32 493 82 12 50</a></p>
+        <button type="button" class="btn-rc btn-rc--light" data-bs-toggle="modal" data-bs-target="#bookingModal">
+          Online afspraak maken <i class="bi bi-arrow-right" aria-hidden="true"></i>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =====================================================================
+       SECTION: Footer  (Blade: partials/footer.blade.php)
+       ===================================================================== -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <div class="row g-4 site-footer__top">
+        <div class="col-12 col-lg-3">
+          <a class="brand brand--light" href="#top" aria-label="Repair Clinic, naar boven">
+            <img class="brand__mark" src="assets/images/logo-mark-light.svg" alt="" width="40" height="40" loading="lazy">
+            <span class="brand__text">
+              <span class="brand__name">Repair Clinic</span>
+              <span class="brand__tag">Witgoed herstelservice<br>voor u in heel België</span>
+            </span>
+          </a>
+          <p class="site-footer__about">Witgoedherstelling aan huis in heel België. Wij herstellen wasmachines, droogkasten, vaatwassers, koelkasten, ovens en kookplaten.</p>
+        </div>
+
+        <nav class="col-6 col-md-3 col-lg-2" aria-labelledby="footer-services">
+          <h2 class="site-footer__title" id="footer-services">Onze Diensten</h2>
+          <ul class="site-footer__links">
+            <li><a href="#dienst-wasmachine">Wasmachine</a></li>
+            <li><a href="#dienst-wasmachine">Droogkast</a></li>
+            <li><a href="#dienst-vaatwasser">Vaatwasser</a></li>
+            <li><a href="#dienst-koelkast">Koelkast</a></li>
+            <li><a href="#dienst-kookplaat">Oven</a></li>
+            <li><a href="#dienst-kookplaat">Kookplaat</a></li>
+          </ul>
+        </nav>
+
+        <nav class="col-6 col-md-3 col-lg-2" aria-labelledby="footer-about">
+          <h2 class="site-footer__title" id="footer-about">Over Repair Clinic</h2>
+          <ul class="site-footer__links">
+            <li><a href="#waarom">Wie zijn wij</a></li>
+            <li><a href="#werkwijze">Werkwijze</a></li>
+            <li><a href="#tarieven">Tarieven</a></li>
+            <li><a href="#garantie">Garantie</a></li>
+            <li><a href="#faq">FAQ</a></li>
+          </ul>
+        </nav>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-3">
+          <h2 class="site-footer__title">Contact &amp; Service</h2>
+          <ul class="site-footer__contact">
+            <li><i class="bi bi-envelope" aria-hidden="true"></i><a href="mailto:info@repair-clinic.be">info@repair-clinic.be</a></li>
+            <li><i class="bi bi-telephone" aria-hidden="true"></i><a href="tel:+32493821250">+32 493 82 12 50</a></li>
+            <li data-verify="Openingsuren bevestigen"><i class="bi bi-clock" aria-hidden="true"></i><span>Maandag tot zaterdag, van 08:00 tot 18:00</span></li>
+          </ul>
+        </div>
+
+        <div class="col-12 col-sm-6 col-md-3 col-lg-2">
+          <h2 class="site-footer__title">Betaalmethoden</h2>
+          <ul class="payment-list" data-verify="Aanvaarde betaalmethoden bevestigen">
+            <li class="payment payment--bancontact">Bancontact</li>
+            <li class="payment payment--visa">VISA</li>
+            <li class="payment payment--mc" aria-label="Mastercard"><span></span><span></span></li>
+            <li class="payment payment--cash" aria-label="Contant"><i class="bi bi-cash" aria-hidden="true"></i></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="site-footer__bottom">
+        <p>&copy; <span data-year>2026</span> Repair Clinic. Alle rechten voorbehouden.</p>
+        <ul>
+          <!-- PLACEHOLDER: link to the real privacy policy and terms pages -->
+          <li><a href="#" data-verify="Privacybeleid nog toe te voegen">Privacy Policy</a></li>
+          <li><a href="#" data-verify="Algemene voorwaarden nog toe te voegen">Algemene Voorwaarden</a></li>
+        </ul>
+      </div>
+      <p class="site-footer__credit">Kaart: gebaseerd op “Belgium provinces blank” door Jules Rohault de Fleury, <a href="https://creativecommons.org/licenses/by-sa/4.0/deed.nl" rel="noopener" target="_blank">CC BY-SA 4.0</a>.</p>
+    </div>
+  </footer>
+
+  <!-- Sticky mobile appointment CTA (visible below lg after the hero) -->
+  <div class="mobile-cta" data-mobile-cta aria-hidden="true">
+    <a class="btn-rc btn-rc--ghost-dark" href="tel:+32493821250" tabindex="-1"><i class="bi bi-telephone-fill" aria-hidden="true"></i> Bellen</a>
+    <button type="button" class="btn-rc btn-rc--primary" data-bs-toggle="modal" data-bs-target="#bookingModal" tabindex="-1">
+      <i class="bi bi-calendar3" aria-hidden="true"></i> Afspraak maken
+    </button>
+  </div>
+
+  <!-- =====================================================================
+       COMPONENT: Booking modal  (Blade: components/booking-modal.blade.php)
+       BACKEND: POST to a Laravel route (e.g. route('booking.store')) with @csrf.
+       Currently DEMO ONLY: nothing is transmitted or stored. See booking.js.
+       ===================================================================== -->
+  <div class="modal fade booking-modal" id="bookingModal" tabindex="-1" aria-labelledby="bookingTitle" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-dialog-scrollable modal-lg modal-fullscreen-sm-down">
+      <div class="modal-content">
+        <div class="modal-header">
+          <div>
+            <h2 class="modal-title" id="bookingTitle">Afspraak aanvragen</h2>
+            <p class="booking-modal__sub">Vul uw gegevens in. Wij nemen contact op om een moment af te spreken.</p>
+          </div>
+          <button type="button" class="booking-modal__close" data-bs-dismiss="modal" aria-label="Sluiten"><i class="bi bi-x-lg" aria-hidden="true"></i></button>
+        </div>
+
+        <div class="modal-body">
+          <div class="demo-notice" role="note">
+            <i class="bi bi-info-circle-fill" aria-hidden="true"></i>
+            <p><strong>Demoversie.</strong> Dit formulier is nog niet gekoppeld: uw gegevens worden niet verzonden en niet opgeslagen. Voor een echte afspraak belt u <a href="tel:+32493821250">+32 493 82 12 50</a> of mailt u <a href="mailto:info@repair-clinic.be">info@repair-clinic.be</a>.</p>
+          </div>
+
+          <form class="booking-form" id="bookingForm" action="#" method="post" novalidate data-booking-form>
+            <!-- BACKEND: add @csrf here and set action="{{ route('booking.store') }}" -->
+            <div class="row g-3">
+              <div class="col-12">
+                <label class="form-label" for="bk-appliance">Toestel <span aria-hidden="true">*</span></label>
+                <select class="form-select" id="bk-appliance" name="appliance" required aria-describedby="bk-appliance-error">
+                  <option value="">Kies uw toestel</option>
+                  <option value="wasmachine">Wasmachine</option>
+                  <option value="droogkast">Droogkast</option>
+                  <option value="vaatwasser">Vaatwasser</option>
+                  <option value="koelkast">Koelkast of diepvriezer</option>
+                  <option value="oven-kookplaat">Oven of kookplaat</option>
+                  <option value="ander">Ander toestel</option>
+                </select>
+                <div class="invalid-feedback" id="bk-appliance-error"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="bk-name">Naam <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="bk-name" name="name" type="text" autocomplete="name" required minlength="2" maxlength="80" aria-describedby="bk-name-error">
+                <div class="invalid-feedback" id="bk-name-error"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="bk-postcode">Postcode <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="bk-postcode" name="postcode" type="text" inputmode="numeric" autocomplete="postal-code" required maxlength="4" placeholder="bv. 2000" aria-describedby="bk-postcode-error">
+                <div class="invalid-feedback" id="bk-postcode-error"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="bk-phone">Telefoon <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="bk-phone" name="phone" type="tel" autocomplete="tel" required maxlength="20" placeholder="bv. 0493 12 34 56" aria-describedby="bk-phone-error">
+                <div class="invalid-feedback" id="bk-phone-error"></div>
+              </div>
+
+              <div class="col-md-6">
+                <label class="form-label" for="bk-email">Mailadres <span aria-hidden="true">*</span></label>
+                <input class="form-control" id="bk-email" name="email" type="email" autocomplete="email" required maxlength="120" aria-describedby="bk-email-error">
+                <div class="invalid-feedback" id="bk-email-error"></div>
+              </div>
+
+              <div class="col-12">
+                <label class="form-label" for="bk-description">Omschrijving van het probleem <span aria-hidden="true">*</span></label>
+                <textarea class="form-control" id="bk-description" name="description" rows="4" required minlength="10" maxlength="1000"
+                          placeholder="Merk, type en wat er misloopt, bv. foutcode of geluid" aria-describedby="bk-description-error bk-description-count"></textarea>
+                <div class="d-flex justify-content-between gap-3">
+                  <div class="invalid-feedback" id="bk-description-error"></div>
+                  <small class="char-count ms-auto" id="bk-description-count" aria-live="polite">0 / 1000</small>
+                </div>
+              </div>
+
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="bk-consent" name="consent" value="1" required aria-describedby="bk-consent-error">
+                  <label class="form-check-label" for="bk-consent">
+                    Ik ga akkoord dat Repair Clinic mijn gegevens gebruikt om mij te contacteren over deze aanvraag. <span aria-hidden="true">*</span>
+                  </label>
+                  <div class="invalid-feedback" id="bk-consent-error"></div>
+                </div>
+              </div>
+            </div>
+
+            <div class="booking-form__actions">
+              <p class="booking-form__required"><span aria-hidden="true">*</span> Verplichte velden</p>
+              <button type="submit" class="btn-rc btn-rc--primary">Aanvraag controleren <i class="bi bi-arrow-right" aria-hidden="true"></i></button>
+            </div>
+          </form>
+
+          <!-- Shown after valid input. Deliberately NOT a success message: nothing was sent. -->
+          <div class="booking-result" data-booking-result hidden tabindex="-1">
+            <span class="booking-result__icon" aria-hidden="true"><i class="bi bi-clipboard-check"></i></span>
+            <h3 class="booking-result__title">Uw gegevens zijn correct ingevuld</h3>
+            <p>Omdat dit een demoversie is, werd uw aanvraag <strong>niet verzonden</strong> en niet opgeslagen. Er is dus nog geen afspraak gemaakt.</p>
+            <p>Wilt u nu al een technieker? Neem rechtstreeks contact op.</p>
+            <div class="booking-result__actions">
+              <a class="btn-rc btn-rc--primary" href="tel:+32493821250"><i class="bi bi-telephone-fill" aria-hidden="true"></i> +32 493 82 12 50</a>
+              <button type="button" class="btn-rc btn-rc--ghost-dark" data-bs-dismiss="modal">Sluiten</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/booking.js" defer></script>
+</body>
+</html>

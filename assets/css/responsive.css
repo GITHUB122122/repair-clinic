@@ -1,0 +1,201 @@
+/* ==========================================================================
+   Repair Clinic | Responsive rules (desktop-first, Bootstrap breakpoints)
+   xl < 1200 | custom < 1100 | lg < 992 | md < 768 | sm < 576 | xs < 400
+   ========================================================================== */
+
+/* Large monitors: slightly more breathing room */
+@media (min-width: 1600px) {
+  :root { --rc-content: 960px; }
+  .hero__container { grid-template-columns: minmax(0, 1fr) 360px; }
+}
+
+/* 992-1199px: slightly narrower glass carousel */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero__container { grid-template-columns: minmax(0, 1fr) 310px; column-gap: 2rem; }
+}
+
+/* 1200-1399px: full nav visible, header phone becomes icon-only (number stays in the top bar) */
+@media (min-width: 1200px) and (max-width: 1399.98px) {
+  .site-header__inner { gap: 1rem; }
+  .main-nav { gap: .9rem; }
+  .header-phone .d-md-inline { display: none !important; }
+  .header-phone { border: 1px solid var(--rc-cream-deep); border-radius: 50%; }
+  .header-phone:hover { border-color: var(--rc-copper); }
+}
+
+/* < 1100px: carousel arrows move below the track */
+@media (max-width: 1099.98px) {
+  .review-carousel {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: .75rem;
+  }
+  .review-track { order: -1; flex: 0 0 100%; min-width: 0; }
+  .carousel-btn { position: static; transform: none; width: 44px; height: 44px; }
+}
+
+/* < 992px: tablet / large phone ----------------------------------------- */
+@media (max-width: 991.98px) {
+  /* Hero (tablet): photo on top at a sharp, moderate scale; text, then the glass carousel, flow below it */
+  .hero { --hero-photo-h: clamp(420px, 66vw, 560px); min-height: 0; }
+  .hero__container {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 2.5rem;
+    padding-block: calc(var(--hero-photo-h) - 9rem) 3rem;
+  }
+  .hero__media { bottom: auto; height: var(--hero-photo-h); }
+  .hero__image {
+    width: 100%;
+    object-position: 50% 0;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  .hero__media::after {
+    background:
+      linear-gradient(180deg, rgba(36, 39, 43, .1) 0%, rgba(36, 39, 43, .25) 35%, rgba(36, 39, 43, .88) 78%, var(--rc-charcoal) 100%),
+      linear-gradient(90deg, rgba(36, 39, 43, .55) 0%, rgba(36, 39, 43, 0) 60%);
+  }
+  .hero-services { justify-self: start; max-width: 420px; }
+
+  .why__figure { max-width: 560px; }
+
+  .review-track { --per-view: 2; }
+
+  .coverage-faq .row { --bs-gutter-y: 2.5rem; }
+  .coverage { max-width: 600px; }
+
+  .site-footer__about { max-width: 420px; }
+
+  /* Sticky mobile CTA */
+  .mobile-cta {
+    position: fixed;
+    inset: auto 0 0 0;
+    z-index: 1035;
+    display: grid;
+    grid-template-columns: 1fr 1.6fr;
+    gap: .6rem;
+    padding: .65rem var(--rc-gutter) calc(.65rem + env(safe-area-inset-bottom, 0px));
+    background: rgba(255, 255, 255, .97);
+    border-top: 1px solid var(--rc-border);
+    box-shadow: 0 -10px 24px -12px rgba(36, 39, 43, .25);
+    transform: translateY(110%);
+    opacity: 0;
+    pointer-events: none;
+  }
+  .mobile-cta.is-visible { transform: none; opacity: 1; pointer-events: auto; }
+  .mobile-cta .btn-rc { width: 100%; }
+}
+
+/* < 768px: phones (landscape) / small tablets --------------------------- */
+@media (max-width: 767.98px) {
+  .services-grid {
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "feature feature"
+      "wide wide"
+      "a b";
+    gap: 1rem;
+  }
+  .service-card--feature .service-card__media { flex: none; min-height: 0; aspect-ratio: 438 / 180; }
+  .service-card--compact .service-card__media { height: auto; aspect-ratio: 205 / 86; }
+
+  .appliance-grid { --cols: 3; --gap: .85rem; }
+
+  /* Steps become a vertical timeline */
+  .steps-list { grid-template-columns: 1fr; gap: 1.6rem; max-width: 420px; margin-inline: auto; }
+  .step:not(:last-child)::after {
+    top: 50px;
+    left: 21px;
+    right: auto;
+    bottom: -1.3rem;
+    height: auto;
+    background: linear-gradient(180deg, rgba(200, 121, 65, .45), rgba(200, 121, 65, .08));
+    width: 1px;
+  }
+  .section-title--accent { margin-bottom: 1.6rem; }
+
+  .review-track { --per-view: 1.12; --gap: 1rem; }
+
+  .site-footer__bottom { flex-direction: column; }
+}
+
+/* < 768px: hero photo moves to the top, text and carousel flow below it */
+@media (max-width: 767.98px) {
+  .hero { --hero-photo-h: clamp(360px, 100vw, 600px); }
+  .hero__container { padding-block: clamp(11rem, 52vw, 19rem) 2.25rem; row-gap: 2rem; }
+  .hero__image { object-position: 58% 0; }
+  .hero__media::after {
+    background: linear-gradient(180deg, rgba(36, 39, 43, .15) 0%, rgba(36, 39, 43, .35) 30%, rgba(36, 39, 43, .88) 62%, var(--rc-charcoal) 92%);
+  }
+  .hero-services { max-width: none; justify-self: stretch; }
+}
+
+/* < 576px: phones -------------------------------------------------------- */
+@media (max-width: 575.98px) {
+  :root { --rc-gutter: 1rem; --rc-header-h: 62px; }
+
+  .site-header__actions { gap: .5rem; }
+
+  .hero__actions .btn-rc { flex: 1 1 100%; }
+  .hero__meta { margin-top: 1.6rem; flex-direction: column; align-items: flex-start; }
+  .hero__meta li + li { margin-left: 0; padding-left: 0; border-left: 0; }
+
+  .appliance-grid { --cols: 2; --gap: .75rem; }
+  .appliance-tile:last-child { flex-basis: 100%; flex-direction: row; min-height: 72px; }
+
+  /* Services: one column, compact cards become horizontal rows */
+  .services-grid { grid-template-columns: 1fr; grid-template-areas: "feature" "wide" "a" "b"; }
+  .service-card--wide,
+  .service-card--compact { flex-direction: row-reverse; min-height: 104px; }
+  .service-card--wide { flex-direction: row; }
+  .service-card--wide .service-card__media,
+  .service-card--compact .service-card__media { flex: 0 0 40%; height: auto; aspect-ratio: auto; }
+  .service-card--compact .service-card__media img { position: absolute; inset: 0; }
+  .service-card--wide .service-card__body,
+  .service-card--compact .service-card__body { flex: 1 1 60%; padding: .85rem; }
+
+  .check-list { grid-template-columns: 1fr; }
+
+  .coverage { flex-direction: column; align-items: stretch; gap: 1.5rem; }
+  .coverage__map { width: 100%; max-width: 300px; }
+
+  .faq .accordion-button { padding-right: .8rem; }
+
+  .cta-banner__text a { display: inline-block; }
+
+  .booking-modal .modal-header,
+  .booking-modal .modal-body { padding-inline: 1.1rem; }
+  .booking-form__actions .btn-rc { width: 100%; }
+
+  /* Demo toggle: icon only on phones */
+  .verify-toggle { padding-inline: .45rem; }
+  .verify-toggle span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+}
+
+/* < 400px: narrow phones (320 / 375 / 390) ------------------------------ */
+@media (max-width: 399.98px) {
+  .topbar__list li:first-child .topbar__link span {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap;
+  }
+  .topbar__list li + li { margin-left: .75rem; padding-left: .75rem; }
+
+  .brand__mark { width: 36px; height: 36px; }
+  .brand__name { font-size: 1rem; }
+  .brand__tag { font-size: .5rem; }
+
+  .appliance-tile { font-size: var(--rc-fs-sm); }
+  .service-card__title { font-size: .9375rem; }
+}
+
+/* Touch devices: no hover lift that could "stick" after a tap */
+@media (hover: none) {
+  .service-card:hover,
+  .appliance-tile:hover,
+  .review-card:hover { transform: none; }
+  .service-card:hover .service-card__media img { transform: none; }
+}
