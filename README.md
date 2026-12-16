@@ -28,7 +28,7 @@ Each section in `index.html` starts with a comment such as `SECTION: Hero (Blade
 | Partial | Dynamic content |
 |---|---|
 | `partials/topbar`, `partials/header`, `partials/footer` | Email, phone, opening hours, navigation (config/settings) |
-| `sections/hero` | Headline, Google score, warranty, glass service carousel (one slide per appliance; `data-appliance` must match the booking `<select>` values; logic in `initHeroServices()` in `main.js`) |
+| `sections/hero` | Full width photo stage (copy, frosted glass service carousel) plus a trust strip (rates, no hidden costs, 24/24 en 7/7, heel België, Google score). Copy shortened from the live repair-clinic.be hero. Carousel: one slide per appliance; `data-appliance` must match the booking `<select>` values; logic in `initHeroServices()` in `main.js` |
 | `sections/appliance-selector` | Appliance list. `data-appliance` must match the `<option value>` in the booking form |
 | `sections/services` | Service cards (title, text, image, appliance key) |
 | `sections/how-it-works`, `sections/why-us` | Static copy |
@@ -63,7 +63,7 @@ Each section in `index.html` starts with a comment such as `SECTION: Hero (Blade
 
 ## Content still to be confirmed by the client
 
-Elements with a `data-verify` attribute (and a tooltip naming what to check) still need approval. By default they look like normal finished UI. The **"Te bevestigen inhoud"** button in the top bar switches on a review mode that gives them a soft copper fill and underline. **Remove that button before go-live.** Sample reviews always keep a small "Voorbeeldreview" caption.
+Elements with a `data-verify` attribute still need approval; they look like normal finished UI. The visible "Te bevestigen inhoud" toggle has been removed from the top bar (a comment marks where it was). `initVerifyToggle()` in `main.js` still works if the button is restored, and `.show-verify` then highlights the marked content. Sample reviews always keep a small "Voorbeeldreview" caption.
 
 | Content | Status |
 |---|---|
@@ -94,11 +94,13 @@ The palette is defined as CSS variables at the top of `assets/css/style.css`: ch
 
 ## Images and licences
 
-- **The hero photo is now shown full-width**, so its 654 px source is stretched across the whole screen. A high-resolution original (at least 2400 px wide) is needed for production.
+- **The hero photos are placeholders.** Source: "Hitachi Washer-dryer BD-SV120KL" by Tokyo538 (Wikimedia Commons, CC0), with Japanese labels plus Hitachi and Panasonic branding. `hero-appliance-wide.webp` (2340 x 1450, extra wall on top so the washer clears the translucent header) and `hero-appliance-wide-1400.webp` are the same photo with the wall extended to the left in the brand cream, used from 1200px and on 576 to 991px. `hero-appliance-phone.webp` (1040 x 1512, washer large on the right, wall extended to the left and top for the text overlay) is used on phones, and `hero-appliance-mobile.webp` (1040 x 1988) on 992 to 1199px, both via `<picture>`. `hero-appliance.webp` (1040 x 1324) is no longer referenced by the hero. Replace them with a landscape Belgian market photo (appliance on the right third, calm space on the left, at least 2400 px wide) plus a portrait crop.
+- **Hero only mode:** `<body class="hero-only">` hides every section except the header and hero (code is kept). Remove the class to restore the full page. Menu and footer anchors point to hidden sections until then.
+- **Hero copy** is shortened from the live repair-clinic.be hero and keeps every condition: repair first, replacement only when sensible, inspection costs deducted when the new appliance is bought through us, EUR 60 voorrijkost then EUR 14 per started quarter hour (excl. btw), no hidden costs, 24/24 en 7/7, heel België, "Bel nu, vandaag nog hersteld", Google 4.9. Rates and the Google score keep `data-verify` notes (the score should come from a live source). The warranty (4 to 12 months) and "82 reviews" from the earlier mock are not on the live hero and were left out.
 - **Photos and appliance icons** were cropped from the supplied design (Google Flow) as temporary images. They are low resolution (the hero is 654 px wide), so they look soft on large and retina screens. The technician's shirt logo is also AI-garbled. **Replace them with high-resolution originals or real company photos.** Keep the filenames and update the `width`/`height` attributes.
 - **Logo mark** (`logo-mark.svg`, plus the light variant `logo-mark-light.svg` for the footer) is redrawn from the design as a placeholder. Replace it with the official vector logo.
 - **Belgium map** is based on "Belgium provinces blank.svg" by Jules Rohault de Fleury (Wikimedia Commons), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), restyled. The footer contains the attribution, which must stay.
-- **Font:** Plus Jakarta Sans, SIL Open Font License (`assets/vendor/fonts/OFL.txt`).
+- **Font:** Noto Sans (variable, Latin subset, `assets/vendor/fonts/noto-sans-latin-wght-normal.woff2`, via Fontsource), SIL Open Font License, copyright The Noto Project Authors. Weights: 700 main headings, 600 supporting headings, 500 navigation, 400 descriptions. The previous Plus Jakarta Sans file is no longer referenced and can be removed (also OFL, `OFL.txt`).
 
 ## Accessibility and motion
 

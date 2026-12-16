@@ -6,12 +6,6 @@
 /* Large monitors: slightly more breathing room */
 @media (min-width: 1600px) {
   :root { --rc-content: 960px; }
-  .hero__container { grid-template-columns: minmax(0, 1fr) 360px; }
-}
-
-/* 992-1199px: slightly narrower glass carousel */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .hero__container { grid-template-columns: minmax(0, 1fr) 310px; column-gap: 2rem; }
 }
 
 /* 1200-1399px: full nav visible, header phone becomes icon-only (number stays in the top bar) */
@@ -35,29 +29,53 @@
   .carousel-btn { position: static; transform: none; width: 44px; height: 44px; }
 }
 
-/* < 992px: tablet / large phone ----------------------------------------- */
+/* 992 to 1199px: copy left, portrait photo bleeding off the right edge -- */
+@media (min-width: 992px) and (max-width: 1199.98px) {
+  .hero__container { grid-template-columns: minmax(0, 52%); }
+  .hero__media { aspect-ratio: auto; width: 45%; }
+  .hero__image { object-position: 30% 100%; }
+  .hero__media::after {
+    background:
+      linear-gradient(90deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 22%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 12%);
+  }
+}
+
+/* < 992px: hero stacks (copy, photo with glass card, trust strip) ------- */
 @media (max-width: 991.98px) {
-  /* Hero (tablet): photo on top at a sharp, moderate scale; text, then the glass carousel, flow below it */
-  .hero { --hero-photo-h: clamp(420px, 66vw, 560px); min-height: 0; }
+  /* Hero (tablet): copy on top, full bleed photo below with the glass card
+     on its cream left side (clear of the washer), trust strip 3 + 2 */
+  .hero__stage { display: block; min-height: 0; }
+  .hero-only .hero__stage { min-height: 0; }
   .hero__container {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
-    padding-block: calc(var(--hero-photo-h) - 9rem) 3rem;
+    grid-template-areas: "content" "media";
+    row-gap: 1.25rem;
+    padding-bottom: 1.25rem;
   }
-  .hero__media { bottom: auto; height: var(--hero-photo-h); }
-  .hero__image {
-    width: 100%;
-    object-position: 50% 0;
-    -webkit-mask-image: none;
-    mask-image: none;
+  .hero__content { max-width: 38rem; }
+  .hero__media {
+    grid-area: media;
+    position: relative;
+    inset: auto;
+    aspect-ratio: 2340 / 1450; /* full photo, no crop */
+    z-index: 0;
+    height: auto;
+    margin-inline: calc(var(--rc-gutter) * -1);
   }
   .hero__media::after {
     background:
-      linear-gradient(180deg, rgba(36, 39, 43, .1) 0%, rgba(36, 39, 43, .25) 35%, rgba(36, 39, 43, .88) 78%, var(--rc-charcoal) 100%),
-      linear-gradient(90deg, rgba(36, 39, 43, .55) 0%, rgba(36, 39, 43, 0) 60%);
+      linear-gradient(180deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 20%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 14%);
   }
-  .hero-services { justify-self: start; max-width: 420px; }
+  .hero-services { grid-area: media; align-self: end; justify-self: start; max-width: 340px; margin-bottom: 1.5rem; }
+  .hero-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 3 + 3 */
+  .hero-trust li:nth-child(n+4) { border-top: 1px solid var(--rc-cream-deep); }
+  .hero-trust li:nth-child(4) { border-left: 0; }
+}
 
+/* < 992px: tablet / large phone ----------------------------------------- */
+@media (max-width: 991.98px) {
   .why__figure { max-width: 560px; }
 
   .review-track { --per-view: 2; }
@@ -120,26 +138,51 @@
   .site-footer__bottom { flex-direction: column; }
 }
 
-/* < 768px: hero photo moves to the top, text and carousel flow below it */
-@media (max-width: 767.98px) {
-  .hero { --hero-photo-h: clamp(360px, 100vw, 600px); }
-  .hero__container { padding-block: clamp(11rem, 52vw, 19rem) 2.25rem; row-gap: 2rem; }
-  .hero__image { object-position: 58% 0; }
-  .hero__media::after {
-    background: linear-gradient(180deg, rgba(36, 39, 43, .15) 0%, rgba(36, 39, 43, .35) 30%, rgba(36, 39, 43, .88) 62%, var(--rc-charcoal) 92%);
-  }
-  .hero-services { max-width: none; justify-self: stretch; }
-}
-
 /* < 576px: phones -------------------------------------------------------- */
 @media (max-width: 575.98px) {
   :root { --rc-gutter: 1rem; --rc-header-h: 62px; }
 
   .site-header__actions { gap: .5rem; }
 
-  .hero__actions .btn-rc { flex: 1 1 100%; }
-  .hero__meta { margin-top: 1.6rem; flex-direction: column; align-items: flex-start; }
-  .hero__meta li + li { margin-left: 0; padding-left: 0; border-left: 0; }
+  /* Hero (phone): one image based hero. The photo starts right under the
+     header; heading, repair line and CTA sit on its wall, the washer stands
+     large on the right. Call link, badge, description, glass card and trust
+     strip follow underneath. */
+  .hero__container {
+    grid-template-areas: none;
+    grid-template-rows: auto auto auto 1fr .9rem;
+    row-gap: 0;
+    padding-top: 0;
+  }
+  .hero__content, .hero__actions { display: contents; }
+  .hero__container > *, .hero__content > *, .hero__actions > * { grid-column: 1; } /* overlapping rows, one column */
+  .hero__title, .hero__lead, .hero__actions .btn-rc { position: relative; z-index: 1; }
+  .hero__title { grid-row: 1; margin-top: .9rem; font-size: clamp(1.75rem, 8.3vw, 2.35rem); }
+  .hero__title-tail { margin-top: .25rem; font-size: .5em; }
+  .hero__rule { display: none; }
+  .hero__lead { grid-row: 2; margin: .65rem 0 0; font-size: 1.0625rem; }
+  .hero__actions .btn-rc { grid-row: 3; justify-self: start; margin-top: .85rem; padding-inline: 1.2rem; }
+  .hero__actions .btn-rc .bi { display: none; } /* compact, keeps clear of the washer */
+  .hero__media {
+    grid-area: 1 / 1 / 6 / 2;
+    height: auto;
+    aspect-ratio: 1040 / 1512; /* whole photo, washer on the right */
+  }
+  .hero__media::after { /* localized cream behind the copy only, fading out above the washer */
+    background:
+      linear-gradient(180deg, rgba(245, 240, 232, .8) 0%, rgba(245, 240, 232, .55) 26%, rgba(245, 240, 232, 0) 40%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 6%);
+  }
+  .hero__call { grid-row: 6; justify-self: start; margin-top: 1rem; }
+  .hero__badge { grid-row: 7; justify-self: start; margin: 1rem 0 0; }
+  .hero__text { grid-row: 8; margin: .9rem 0 0; }
+  .hero__pause { grid-row: 9; justify-self: start; }
+  .hero-services { grid-area: 10 / 1; align-self: auto; max-width: none; margin: 1.5rem 0 0; }
+  .hero-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-trust li:nth-child(n) { border-left: 0; border-top: 0; }
+  .hero-trust li:nth-child(even) { border-left: 1px solid var(--rc-cream-deep); }
+  .hero-trust li:nth-child(n+3) { border-top: 1px solid var(--rc-cream-deep); }
+  .hero-trust li { padding: .85rem .8rem; }
 
   .appliance-grid { --cols: 2; --gap: .75rem; }
   .appliance-tile:last-child { flex-basis: 100%; flex-direction: row; min-height: 72px; }
@@ -198,4 +241,11 @@
   .appliance-tile:hover,
   .review-card:hover { transform: none; }
   .service-card:hover .service-card__media img { transform: none; }
+}
+
+/* < 390px: compact the hero CTA so it stays beside the washer, not on it */
+@media (max-width: 389.98px) {
+  .hero__actions .btn-rc { min-height: 46px; margin-top: .7rem; padding-inline: .85rem; font-size: .8125rem; }
+  .hero__title { margin-top: .75rem; }
+  .hero__lead { margin-top: .5rem; }
 }
