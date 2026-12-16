@@ -28,7 +28,7 @@ Each section in `index.html` starts with a comment such as `SECTION: Hero (Blade
 | Partial | Dynamic content |
 |---|---|
 | `partials/topbar`, `partials/header`, `partials/footer` | Email, phone, opening hours, navigation (config/settings) |
-| `sections/hero` | Headline, Google score, warranty, glass service carousel (one slide per appliance; `data-appliance` must match the booking `<select>` values; logic in `initHeroServices()` in `main.js`) |
+| `sections/hero` | Headline, appliance photo, glass service carousel, trust bar (voorrijkost, warranty, Google score, coverage) (one slide per appliance; `data-appliance` must match the booking `<select>` values; logic in `initHeroServices()` in `main.js`) |
 | `sections/appliance-selector` | Appliance list. `data-appliance` must match the `<option value>` in the booking form |
 | `sections/services` | Service cards (title, text, image, appliance key) |
 | `sections/how-it-works`, `sections/why-us` | Static copy |
@@ -94,7 +94,9 @@ The palette is defined as CSS variables at the top of `assets/css/style.css`: ch
 
 ## Images and licences
 
-- **The hero photo is now shown full-width**, so its 654 px source is stretched across the whole screen. A high-resolution original (at least 2400 px wide) is needed for production.
+- **The hero photo (`assets/images/photos/hero-appliance.webp`) is a placeholder.** It is a CC0 washer dryer photo by Tokyo538 (Wikimedia Commons) and shows Japanese labels plus Hitachi and Panasonic branding. Replace it with a Belgian market appliance photo (portrait, at least 1040 x 1324 px) and keep the `width`/`height` attributes in sync.
+- **Hero only mode:** `<body class="hero-only">` hides every section except the header and hero (code is kept). Remove the class to restore the full page. Menu and footer anchors point to hidden sections until then.
+- **Hero trust bar needs client approval** (marked `data-verify`): EUR 60 voorrijkost plus EUR 14 per 15 min (excl. btw), 4 to 12 months warranty, 4.9/5 Google with 82 reviews. These come from the supplied reference and are unverified.
 - **Photos and appliance icons** were cropped from the supplied design (Google Flow) as temporary images. They are low resolution (the hero is 654 px wide), so they look soft on large and retina screens. The technician's shirt logo is also AI-garbled. **Replace them with high-resolution originals or real company photos.** Keep the filenames and update the `width`/`height` attributes.
 - **Logo mark** (`logo-mark.svg`, plus the light variant `logo-mark-light.svg` for the footer) is redrawn from the design as a placeholder. Replace it with the official vector logo.
 - **Belgium map** is based on "Belgium provinces blank.svg" by Jules Rohault de Fleury (Wikimedia Commons), [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), restyled. The footer contains the attribution, which must stay.

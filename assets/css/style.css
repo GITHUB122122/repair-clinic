@@ -379,119 +379,131 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
 .mobile-nav__footer { display: grid; gap: .75rem; margin-top: 1.5rem; }
 .mobile-nav__mail { text-align: center; color: var(--rc-muted); font-size: var(--rc-fs-sm); padding-block: .5rem; }
 
-/* 4c. Hero (full-bleed photo, overlay, glass service carousel) ---------- */
+/* 4c. Hero (reference composition: copy left, appliance photo right, trust bar below) -- */
 .hero {
   position: relative;
-  isolation: isolate;
   overflow: hidden;
-  display: flex;
-  align-items: stretch;
-  min-height: clamp(600px, calc(100svh - 102px), 780px);
-  background: var(--rc-charcoal);
-  color: var(--rc-on-dark);
+  background: var(--rc-cream);
+  color: var(--rc-text);
 }
-.hero__media {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  overflow: hidden;
-  background: var(--rc-charcoal);
-}
-/* The source photo is small (654 x 554), so it is NOT stretched edge to edge.
-   It sits on the right at a moderate scale and its left edge dissolves into the
-   charcoal hero, keeping the technician sharp and fully in frame. */
-.hero__image {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 68%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 8%;
-  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-  mask-image: linear-gradient(90deg, transparent 0, #000 30%);
-}
-/* Charcoal-to-transparent overlay: dense behind the text, open over the technician */
-.hero__media::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(90deg, rgba(36, 39, 43, .95) 0%, rgba(36, 39, 43, .85) 32%, rgba(36, 39, 43, .42) 56%, rgba(36, 39, 43, .1) 78%, rgba(36, 39, 43, 0) 100%),
-    linear-gradient(0deg, rgba(36, 39, 43, .6) 0%, rgba(36, 39, 43, 0) 30%);
-}
-
 .hero__container {
-  position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 340px;
-  align-items: center;
-  column-gap: 3rem;
-  padding-block: clamp(3.5rem, 2.5rem + 3vw, 5rem) clamp(2.5rem, 2rem + 2vw, 3.5rem);
+  grid-template-columns: minmax(0, 1.08fr) minmax(0, .8fr);
+  grid-template-areas:
+    "content media"
+    "services media"
+    "trust trust";
+  column-gap: clamp(2rem, 5vw, 5rem);
+  row-gap: 1.75rem;
+  align-items: start;
+  padding-block: clamp(2.5rem, 2rem + 2.5vw, 4rem) clamp(2rem, 1.5rem + 2vw, 3rem);
 }
-.hero__content { max-width: 620px; }
+.hero__content { grid-area: content; align-self: end; }
+.hero-services { grid-area: services; }
+.hero__media { grid-area: media; }
+.hero-trust { grid-area: trust; }
+
 /* Trust chip */
 .hero__badge {
   display: inline-flex;
   align-items: center;
   gap: .5rem;
-  margin-bottom: 1.35rem;
-  padding: .35rem .85rem .35rem .65rem;
-  border: 1px solid rgba(255, 255, 255, .18);
+  margin-bottom: 1.4rem;
+  padding: .4rem .95rem .4rem .75rem;
+  border: 1px solid rgba(36, 39, 43, .2);
   border-radius: var(--rc-pill);
-  background: rgba(36, 39, 43, .6);
-  color: var(--rc-on-dark);
+  background: #fff;
+  color: var(--rc-ink);
   font-size: var(--rc-fs-xs);
   font-weight: 600;
   letter-spacing: .01em;
 }
+.hero__badge .bi { color: var(--rc-copper); font-size: .95rem; }
 .hero__title {
-  margin-bottom: 1.1rem;
-  color: #fff;
+  margin-bottom: 0;
+  color: var(--rc-ink);
   font-size: var(--rc-fs-hero);
   font-weight: 700;
   line-height: 1.06;
   letter-spacing: -.025em;
   text-wrap: balance;
 }
-.hero__title .text-accent { color: var(--rc-copper-light); }
+.hero__rule { display: block; width: 56px; height: 3px; margin: 1.35rem 0; background: var(--rc-copper); border-radius: 2px; }
 .hero__lead {
-  max-width: 480px;
+  max-width: 30rem;
   margin-bottom: 1.75rem;
-  color: var(--rc-on-dark);
-  font-size: 1.0625rem;
-  line-height: 1.6;
+  color: var(--rc-ink);
+  font-size: clamp(1.2rem, 1rem + .9vw, 1.6rem);
+  font-weight: 500;
+  line-height: 1.35;
+  letter-spacing: -.01em;
 }
+.hero__lead .text-accent { color: var(--rc-copper-ink); font-weight: 700; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: .75rem; }
-/* Rating + warranty row: solid divider above, thin rule between items */
-.hero__meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: .5rem 0;
-  max-width: 480px;
-  margin: 2.1rem 0 0;
-  padding: 1.1rem 0 0;
-  border-top: 1px solid rgba(255, 255, 255, .16);
-  list-style: none;
-  font-size: var(--rc-fs-sm);
-  color: var(--rc-on-dark);
+.btn-rc--lg { min-height: 52px; padding: .8rem 1.75rem; font-size: .875rem; }
+
+/* The appliance photo: the main visual focus */
+.hero__media {
+  position: relative;
+  z-index: 0;
+  margin: 0;
 }
-.hero__meta li { display: inline-flex; align-items: center; gap: .45rem; }
-.hero__meta li + li { margin-left: 1rem; padding-left: 1rem; border-left: 1px solid rgba(255, 255, 255, .16); }
-.hero__meta strong { color: #fff; font-weight: 600; }
-.hero__meta .bi { color: var(--rc-copper-light); }
+.hero__media::before { /* quiet offset block behind the photo */
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 1.1rem -1.1rem -1.1rem 1.1rem;
+  border-radius: var(--rc-radius-lg);
+  background: var(--rc-cream-deep);
+}
+.hero__image {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1040 / 1324;
+  object-fit: cover;
+  border-radius: var(--rc-radius-lg);
+  box-shadow: var(--rc-shadow-lg);
+}
+
+/* Trust bar */
+.hero-trust {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  margin: .75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--rc-cream-deep);
+  border-radius: var(--rc-radius-lg);
+  background: #fff;
+  box-shadow: var(--rc-shadow);
+}
+.hero-trust li { display: flex; align-items: center; gap: .85rem; padding: 1.1rem 1.25rem; }
+.hero-trust li + li { border-left: 1px solid var(--rc-cream-deep); }
+.hero-trust .bi {
+  flex: 0 0 auto;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--rc-copper-tint);
+  color: var(--rc-copper-ink);
+  font-size: 1.1rem;
+}
+.hero-trust span { color: var(--rc-muted); font-size: var(--rc-fs-sm); line-height: 1.4; }
+.hero-trust strong { display: block; color: var(--rc-ink); font-size: .9375rem; font-weight: 700; }
 
 /* Glass service carousel ----------------------------------------------- */
 .hero-services {
   --slide-ms: 600ms;
-  align-self: end;
   position: relative;
   width: 100%;
+  max-width: 460px;
   padding: 1rem 1rem .9rem;
   border: 1px solid rgba(255, 255, 255, .14);
   border-radius: var(--rc-radius-lg);
-  background: rgba(36, 39, 43, .58);
+  background: rgba(36, 39, 43, .92);
   -webkit-backdrop-filter: blur(14px) saturate(120%);
   backdrop-filter: blur(14px) saturate(120%);
   box-shadow: 0 24px 48px -24px rgba(0, 0, 0, .55);
@@ -1291,3 +1303,17 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
 .verify-toggle:hover { color: #fff; border-color: rgba(255, 255, 255, .25); }
 .verify-toggle[aria-pressed="true"] { border-color: var(--rc-copper); background: rgba(200, 121, 65, .15); color: var(--rc-copper-light); }
 .verify-toggle .bi { font-size: .8rem; }
+
+/* 7. Temporary hero-only view (client review) ---------------------------
+   Every other section stays in index.html, hidden by this rule.
+   Remove class="hero-only" from <body> to show the full page again. */
+.hero-only { background: var(--rc-cream); }
+.hero-only main > section:not(.hero),
+.hero-only .site-footer,
+.hero-only .mobile-cta { display: none !important; }
+.hero-only .hero {
+  display: flex;
+  align-items: center;
+  min-height: calc(100svh - var(--rc-header-h) - 34px);
+}
+.hero-only .hero__container { width: 100%; }

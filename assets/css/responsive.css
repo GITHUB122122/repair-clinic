@@ -6,12 +6,6 @@
 /* Large monitors: slightly more breathing room */
 @media (min-width: 1600px) {
   :root { --rc-content: 960px; }
-  .hero__container { grid-template-columns: minmax(0, 1fr) 360px; }
-}
-
-/* 992-1199px: slightly narrower glass carousel */
-@media (min-width: 992px) and (max-width: 1199.98px) {
-  .hero__container { grid-template-columns: minmax(0, 1fr) 310px; column-gap: 2rem; }
 }
 
 /* 1200-1399px: full nav visible, header phone becomes icon-only (number stays in the top bar) */
@@ -37,26 +31,11 @@
 
 /* < 992px: tablet / large phone ----------------------------------------- */
 @media (max-width: 991.98px) {
-  /* Hero (tablet): photo on top at a sharp, moderate scale; text, then the glass carousel, flow below it */
-  .hero { --hero-photo-h: clamp(420px, 66vw, 560px); min-height: 0; }
-  .hero__container {
-    grid-template-columns: minmax(0, 1fr);
-    row-gap: 2.5rem;
-    padding-block: calc(var(--hero-photo-h) - 9rem) 3rem;
-  }
-  .hero__media { bottom: auto; height: var(--hero-photo-h); }
-  .hero__image {
-    width: 100%;
-    object-position: 50% 0;
-    -webkit-mask-image: none;
-    mask-image: none;
-  }
-  .hero__media::after {
-    background:
-      linear-gradient(180deg, rgba(36, 39, 43, .1) 0%, rgba(36, 39, 43, .25) 35%, rgba(36, 39, 43, .88) 78%, var(--rc-charcoal) 100%),
-      linear-gradient(90deg, rgba(36, 39, 43, .55) 0%, rgba(36, 39, 43, 0) 60%);
-  }
-  .hero-services { justify-self: start; max-width: 420px; }
+  /* Hero (tablet): copy left, appliance right, trust bar in a 2 x 2 grid */
+  .hero__container { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); column-gap: 2rem; }
+  .hero-trust { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .hero-trust li:nth-child(3) { border-left: 0; }
+  .hero-trust li:nth-child(n+3) { border-top: 1px solid var(--rc-cream-deep); }
 
   .why__figure { max-width: 560px; }
 
@@ -120,15 +99,17 @@
   .site-footer__bottom { flex-direction: column; }
 }
 
-/* < 768px: hero photo moves to the top, text and carousel flow below it */
+/* < 768px: hero stacks (copy, appliance photo, carousel, trust bar) */
 @media (max-width: 767.98px) {
-  .hero { --hero-photo-h: clamp(360px, 100vw, 600px); }
-  .hero__container { padding-block: clamp(11rem, 52vw, 19rem) 2.25rem; row-gap: 2rem; }
-  .hero__image { object-position: 58% 0; }
-  .hero__media::after {
-    background: linear-gradient(180deg, rgba(36, 39, 43, .15) 0%, rgba(36, 39, 43, .35) 30%, rgba(36, 39, 43, .88) 62%, var(--rc-charcoal) 92%);
+  .hero__container {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "content" "media" "services" "trust";
+    row-gap: 2rem;
   }
-  .hero-services { max-width: none; justify-self: stretch; }
+  .hero__content { align-self: start; }
+  .hero__media::before { inset: .75rem -.75rem -.75rem .75rem; }
+  .hero__image { aspect-ratio: 1040 / 1100; object-position: 50% 40%; }
+  .hero-services { max-width: none; }
 }
 
 /* < 576px: phones -------------------------------------------------------- */
@@ -138,8 +119,8 @@
   .site-header__actions { gap: .5rem; }
 
   .hero__actions .btn-rc { flex: 1 1 100%; }
-  .hero__meta { margin-top: 1.6rem; flex-direction: column; align-items: flex-start; }
-  .hero__meta li + li { margin-left: 0; padding-left: 0; border-left: 0; }
+  .hero__media { margin-right: .75rem; }
+  .hero-trust li { flex-direction: column; justify-content: flex-start; gap: .55rem; padding: 1rem .75rem; text-align: center; }
 
   .appliance-grid { --cols: 2; --gap: .75rem; }
   .appliance-tile:last-child { flex-basis: 100%; flex-direction: row; min-height: 72px; }
