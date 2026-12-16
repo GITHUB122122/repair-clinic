@@ -299,13 +299,20 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
   min-height: var(--rc-header-h);
 }
 
-.main-nav { align-items: center; gap: 1rem; margin: 0; padding: 0; list-style: none; }
+.main-nav {
+  --nav-gap: 1.5rem;
+  align-items: center;
+  gap: var(--nav-gap);
+  margin: 0 auto 0 calc(1.75rem - 1.25rem); /* 28px from the logo (inner gap + margin); actions pushed right */
+  padding: 0;
+  list-style: none;
+}
 .main-nav a {
   position: relative;
   display: block;
   padding-block: .5rem;
   color: var(--rc-ink);
-  font-size: var(--rc-fs-sm);
+  font-size: .9375rem; /* 15px */
   font-weight: 500;
   white-space: nowrap;
 }
@@ -332,7 +339,7 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
   border: 0;
   background: none;
   color: var(--rc-ink);
-  font: 500 var(--rc-fs-sm)/1.5 var(--rc-font);
+  font: 500 .9375rem/1.5 var(--rc-font);
   white-space: nowrap;
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;

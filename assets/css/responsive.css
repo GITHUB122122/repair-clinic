@@ -11,7 +11,7 @@
 /* 1200-1399px: full nav visible, header phone becomes icon-only (number stays in the top bar) */
 @media (min-width: 1200px) and (max-width: 1399.98px) {
   .site-header__inner { gap: 1rem; }
-  .main-nav { gap: .9rem; }
+  .main-nav { margin-left: calc(1.75rem - 1rem); } /* keeps 28px from the logo */
   .header-phone .d-md-inline { display: none !important; }
   .header-phone { border: 1px solid var(--rc-cream-deep); border-radius: 50%; }
   .header-phone:hover { border-color: var(--rc-copper); }
