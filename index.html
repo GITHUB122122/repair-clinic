@@ -11,7 +11,7 @@
   <!-- Progressive enhancement flag: lets CSS hide scroll-reveal elements only when JS runs. -->
   <script>document.documentElement.className = document.documentElement.className.replace('no-js', 'js');</script>
 
-  <link rel="preload" href="assets/vendor/fonts/plus-jakarta-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/vendor/fonts/noto-sans-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/images/photos/hero-technician.webp" as="image" fetchpriority="high">
 
   <!-- Vendor (local copies, no CDN) -->
@@ -49,11 +49,9 @@
         </li>
       </ul>
       <div class="topbar__end">
-        <!-- DEMO HELPER: highlights content awaiting client approval. Remove before go-live. -->
-        <button type="button" class="verify-toggle" data-verify-toggle aria-pressed="false" title="Markering van inhoud die nog bevestigd moet worden">
-          <i class="bi bi-patch-question" aria-hidden="true"></i>
-          <span>Te bevestigen inhoud</span>
-        </button>
+        <!-- Review mode toggle removed from view. Content awaiting client approval is still marked with data-verify="…"
+             (see README). To bring the highlighter back, restore:
+             <button type="button" class="verify-toggle" data-verify-toggle aria-pressed="false">…</button> -->
         <span class="flag-be" role="img" aria-label="Actief in België"></span>
       </div>
     </div>
@@ -132,33 +130,51 @@
          SECTION: Hero  (Blade: sections/hero.blade.php)
          =================================================================== -->
     <section class="hero" aria-labelledby="hero-title">
+      <!-- Stage: full width photo with the copy and the glass carousel on top of it -->
+      <div class="hero__stage">
       <div class="container container-wide hero__container">
         <div class="hero__content">
-          <p class="hero__badge" data-hero-item style="--i:0" data-verify="Slogan bevestigen">
-            <i class="bi bi-shield-check" aria-hidden="true"></i> Eerlijke reparatie en slimme oplossingen
+          <p class="hero__badge" data-hero-item style="--i:0">
+            <i class="bi bi-shield-check" aria-hidden="true"></i> Eerlijke reparatie &amp; slimme oplossingen
           </p>
           <h1 class="hero__title" id="hero-title" data-hero-item style="--i:1">
-            Witgoed herstellingen aan huis in België
+            Witgoed <span class="hero__title-accent">herstellingen</span> aan huis in België
+            <span class="hero__title-tail">Snel en betrouwbaar</span>
           </h1>
           <span class="hero__rule" data-hero-item style="--i:2" aria-hidden="true"></span>
           <p class="hero__lead" data-hero-item style="--i:2">
-            Eerst repareren.<br><span class="text-accent">Alleen vervangen</span> wanneer het echt verstandig is.
+            Eerst herstellen.<br><span class="text-accent">Alleen vervangen</span> als het zinvol is.
           </p>
-          <div class="hero__actions" data-hero-item style="--i:3">
+          <p class="hero__text" data-hero-item style="--i:3">
+            Is herstellen technisch of economisch niet haalbaar? Dan bieden wij een passend toestel aan.
+            Bij aankoop via ons verrekenen wij de onderzoekskosten.
+          </p>
+          <div class="hero__actions" data-hero-item style="--i:4">
             <button type="button" class="btn-rc btn-rc--primary btn-rc--lg" data-bs-toggle="modal" data-bs-target="#bookingModal">
               <i class="bi bi-calendar3" aria-hidden="true"></i> Afspraak maken <i class="bi bi-arrow-right" aria-hidden="true"></i>
             </button>
+            <a class="hero__call" href="tel:+32493821250">
+              <i class="bi bi-telephone-fill" aria-hidden="true"></i>
+              <span><strong>Bel nu</strong> vandaag nog hersteld</span>
+            </a>
           </div>
           <!-- Accessible pause control for the service carousel (WCAG 2.2.2). Outside the card, hidden until keyboard focus. -->
           <button type="button" class="hero__pause visually-hidden-focusable" data-hero-toggle aria-pressed="false" aria-label="Automatisch wisselen pauzeren">Pauzeren</button>
         </div>
 
-        <!-- The appliance is the visual focus. Photo: "Hitachi Washer-dryer BD-SV120KL" by Tokyo538, Wikimedia Commons, CC0.
+        <!-- Photo layer (full width background from 1200px, right side panel from 992px, full bleed block below the copy on tablets; on phones it is one image hero under the header: heading, policy line and CTA on its wall, washer large on the right). The appliance stays on the right, clear of copy.
+             Photo: "Hitachi Washer-dryer BD-SV120KL" by Tokyo538, Wikimedia Commons, CC0. Wide versions: wall extended to the left.
              PLACEHOLDER: replace with a photo that fits the Belgian market (no Japanese labels). -->
-        <figure class="hero__media" data-hero-item style="--i:2">
-          <img class="hero__image" src="assets/images/photos/hero-appliance.webp" width="1040" height="1324"
-               alt="Wasmachine met droogfunctie in een lichte wasruimte" fetchpriority="high" decoding="async">
-        </figure>
+        <div class="hero__media">
+          <picture>
+            <source media="(max-width: 575.98px)" srcset="assets/images/photos/hero-appliance-phone.webp" width="1040" height="1512">
+            <source media="(min-width: 992px) and (max-width: 1199.98px)" srcset="assets/images/photos/hero-appliance-mobile.webp" width="1040" height="1988">
+            <img class="hero__image" src="assets/images/photos/hero-appliance-wide.webp"
+                 srcset="assets/images/photos/hero-appliance-wide-1400.webp 1400w, assets/images/photos/hero-appliance-wide.webp 2340w"
+                 sizes="100vw" width="2340" height="1450"
+                 alt="Witte wasmachine met droogfunctie in een lichte wasruimte" fetchpriority="high" decoding="async">
+          </picture>
+        </div>
 
         <!-- Floating glass service carousel (autoplay, swipe/drag, indicators). Logic: initHeroServices() in main.js.
              Dynamic: one slide per appliance; data-appliance must match the booking <select> values. -->
@@ -230,23 +246,35 @@
           </div>
         </div>
 
-        <!-- Trust bar. Dynamic: price, warranty, rating (config/CMS). Needs client approval. -->
+      </div>
+      </div>
+
+      <!-- Trust strip. Copy from repair-clinic.be (hero) plus the warranty term. Dynamic: rates, warranty and Google score (config/CMS). -->
+      <div class="container container-wide hero__trust-wrap">
         <ul class="hero-trust" data-hero-item style="--i:6">
           <li data-verify="Voorrijkost en tarief per 15 minuten bevestigen">
             <i class="bi bi-currency-euro" aria-hidden="true"></i>
-            <span><strong>€60 voorrijkost</strong> plus €14 per 15 min (excl. btw)</span>
+            <span><strong>€60 voorrijkost</strong> daarna €14 per begonnen kwartier, excl. btw</span>
           </li>
           <li data-verify="Garantietermijn bevestigen">
             <i class="bi bi-shield-check" aria-hidden="true"></i>
-            <span><strong>Van 4 tot 12 maanden</strong> garantie</span>
+            <span><strong>4 tot 12 maanden</strong> garantie</span>
           </li>
-          <li data-verify="Score en aantal reviews op Google bevestigen">
-            <i class="bi bi-star-fill" aria-hidden="true"></i>
-            <span><strong>4.9/5 op Google</strong> (82 reviews)</span>
+          <li>
+            <i class="bi bi-receipt" aria-hidden="true"></i>
+            <span><strong>Geen verborgen kosten</strong> transparante tarieven</span>
+          </li>
+          <li>
+            <i class="bi bi-clock" aria-hidden="true"></i>
+            <span><strong>24/24 en 7/7</strong> bereikbaar</span>
           </li>
           <li>
             <i class="bi bi-geo-alt" aria-hidden="true"></i>
-            <span><strong>Heel België</strong></span>
+            <span><strong>Heel België</strong> herstellingen aan huis</span>
+          </li>
+          <li data-verify="Google score bevestigen (live koppeling)">
+            <i class="bi bi-star-fill" aria-hidden="true"></i>
+            <span><strong>4.9 op Google</strong> <span class="hero-trust__stars" aria-hidden="true"><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i><i class="bi bi-star-fill"></i></span></span>
           </li>
         </ul>
       </div>
