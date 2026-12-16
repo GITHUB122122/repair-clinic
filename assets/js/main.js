@@ -1,6 +1,7 @@
 /* ==========================================================================
    Repair Clinic | Site interactions (vanilla JS, Bootstrap 5 bundle)
-   Modules: header state, mobile nav, anchor scrolling (+ FAQ deep links),
+   Modules: header state, nav dropdown + mobile accordion, anchor scrolling
+   (+ FAQ deep links, fallbacks for hidden sections),
    scroll reveals, appliance selector, review carousel, sticky mobile CTA,
    demo "unverified content" toggle, footer year.
    ========================================================================== */
@@ -17,6 +18,68 @@
     var update = function () { header.classList.toggle('is-scrolled', window.scrollY > 40); };
     update();
     window.addEventListener('scroll', update, { passive: true });
+  }
+
+  /* Navigation: Diensten dropdown (desktop) and accordion (mobile menu) -- */
+  // Mouse: opens on hover. Touch and pen: tap toggles. Keyboard: Enter/Space
+  // toggles, ArrowDown moves into the menu, Escape closes. Click outside closes.
+  function initNavDropdowns() {
+    document.querySelectorAll('[data-nav-dropdown]').forEach(function (item) {
+      var toggle = item.querySelector('[aria-controls]');
+      var menu = toggle && document.getElementById(toggle.getAttribute('aria-controls'));
+      if (!menu) return;
+      var closeTimer = null;
+      var hoverOpened = false;
+      var set = function (open) {
+        clearTimeout(closeTimer);
+        item.classList.toggle('is-open', open);
+        toggle.setAttribute('aria-expanded', String(open));
+      };
+      var isOpen = function () { return item.classList.contains('is-open'); };
+
+      toggle.addEventListener('click', function () {
+        if (hoverOpened) { hoverOpened = false; set(true); return; } // a click right after hovering keeps it open
+        set(!isOpen());
+      });
+      item.addEventListener('pointerenter', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        if (!isOpen()) hoverOpened = true;
+        set(true);
+      });
+      item.addEventListener('pointerleave', function (e) {
+        if (e.pointerType !== 'mouse') return;
+        hoverOpened = false;
+        closeTimer = setTimeout(function () { set(false); }, 200);
+      });
+      item.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && isOpen()) { set(false); toggle.focus(); }
+        if (e.key === 'ArrowDown' && e.target === toggle) {
+          e.preventDefault();
+          set(true);
+          menu.querySelector('a').focus();
+        }
+        if ((e.key === 'ArrowDown' || e.key === 'ArrowUp') && menu.contains(e.target)) {
+          e.preventDefault();
+          var links = Array.prototype.slice.call(menu.querySelectorAll('a'));
+          var next = links.indexOf(e.target) + (e.key === 'ArrowDown' ? 1 : -1);
+          if (next >= 0 && next < links.length) links[next].focus();
+          else if (next < 0) toggle.focus();
+        }
+      });
+      item.addEventListener('focusout', function (e) { if (!item.contains(e.relatedTarget)) set(false); });
+      document.addEventListener('click', function (e) { if (!item.contains(e.target)) set(false); });
+      menu.addEventListener('click', function (e) { if (e.target.closest('a')) set(false); });
+    });
+
+    document.querySelectorAll('[data-nav-accordion]').forEach(function (button) {
+      var panel = document.getElementById(button.getAttribute('aria-controls'));
+      if (!panel) return;
+      button.addEventListener('click', function () {
+        var open = button.getAttribute('aria-expanded') !== 'true';
+        button.setAttribute('aria-expanded', String(open));
+        panel.classList.toggle('is-open', open);
+      });
+    });
   }
 
   /* Anchor scrolling ---------------------------------------------------- */
@@ -36,6 +99,13 @@
     target.focus({ preventScroll: true });
   }
 
+  function isShown(el) { return !!el && el.getClientRects().length > 0; }
+
+  function openBooking(trigger) {
+    var modalEl = document.getElementById('bookingModal');
+    if (modalEl && window.bootstrap) window.bootstrap.Modal.getOrCreateInstance(modalEl).show(trigger);
+  }
+
   function initAnchors() {
     var offcanvasEl = document.getElementById('mobileNav');
 
@@ -49,7 +119,24 @@
         return;
       }
       var target = document.querySelector(hash);
-      if (!target) return;
+
+      // Target missing or hidden (hero-only view): use the link's fallback instead of a dead jump.
+      if (!isShown(target)) {
+        if (link.hasAttribute('data-appliance')) { // service link: booking modal, appliance preselected
+          event.preventDefault();
+          openBooking(link); // booking.js closes the mobile menu on show
+          return;
+        }
+        var fallback = link.getAttribute('data-nav-fallback');
+        if (fallback && fallback.charAt(0) !== '#') { // another page (live site)
+          event.preventDefault();
+          window.location.href = fallback;
+          return;
+        }
+        target = fallback ? document.querySelector(fallback) : null;
+        if (fallback) hash = fallback;
+        if (!isShown(target)) { event.preventDefault(); return; } // nothing visible to go to
+      }
       event.preventDefault();
 
       var go = function () {
@@ -475,6 +562,7 @@
 
   document.addEventListener('DOMContentLoaded', function () {
     initHeader();
+    initNavDropdowns();
     initAnchors();
     initReveals();
     initApplianceSelector();

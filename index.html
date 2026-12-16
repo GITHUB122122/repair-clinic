@@ -70,15 +70,26 @@
         </span>
       </a>
 
+      <!-- Navigation. Links keep their in-page anchors for the full page. While a target section is hidden
+           (hero-only), main.js falls back: a service opens the booking modal with that appliance preselected,
+           data-nav-fallback gives another anchor or URL. Over ons, Blogs and the Contact fallback are the live pages. -->
       <ul class="main-nav d-none d-xl-flex">
-        <li><a href="#dienst-wasmachine">Wasmachine</a></li>
-        <li><a href="#dienst-wasmachine">Droogkast</a></li>
-        <li><a href="#dienst-vaatwasser">Vaatwasser</a></li>
-        <li><a href="#dienst-koelkast">Koelkast</a></li>
-        <li><a href="#dienst-kookplaat">Oven &amp; Kookplaat</a></li>
-        <li><a href="#werkwijze">Hoe het werkt</a></li>
-        <li><a href="#tarieven">Tarieven</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li class="main-nav__item" data-nav-dropdown>
+          <button type="button" class="main-nav__toggle" aria-expanded="false" aria-controls="nav-diensten">
+            Diensten <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+          <ul class="main-nav__menu" id="nav-diensten">
+            <li><a href="#dienst-wasmachine" data-appliance="wasmachine"><span class="main-nav__icon"><img src="assets/images/appliances/washing-machine.webp" alt="" width="28" height="28" loading="lazy"></span>Wasmachine</a></li>
+            <li><a href="#dienst-wasmachine" data-appliance="droogkast"><span class="main-nav__icon"><img src="assets/images/appliances/dryer.webp" alt="" width="28" height="28" loading="lazy"></span>Droogkast</a></li>
+            <li><a href="#dienst-vaatwasser" data-appliance="vaatwasser"><span class="main-nav__icon"><img src="assets/images/appliances/dishwasher.webp" alt="" width="28" height="28" loading="lazy"></span>Vaatwasser</a></li>
+            <li><a href="#dienst-koelkast" data-appliance="koelkast"><span class="main-nav__icon"><img src="assets/images/appliances/fridge.webp" alt="" width="28" height="28" loading="lazy"></span>Koelkast</a></li>
+            <li><a href="#dienst-kookplaat" data-appliance="oven-kookplaat"><span class="main-nav__icon"><img src="assets/images/appliances/oven.webp" alt="" width="28" height="28" loading="lazy"></span>Oven &amp; Kookplaat</a></li>
+          </ul>
+        </li>
+        <li><a href="#tarieven" data-nav-fallback="#hero-tarieven">Tarieven</a></li>
+        <li><a href="https://www.repair-clinic.be/over-ons">Over ons</a></li>
+        <li><a href="https://www.repair-clinic.be/blogs">Blogs</a></li>
+        <li><a href="#contact" data-nav-fallback="https://www.repair-clinic.be/contact">Contact</a></li>
       </ul>
 
       <div class="site-header__actions">
@@ -105,14 +116,24 @@
     </div>
     <div class="offcanvas-body">
       <ul class="mobile-nav__list">
-        <li><a href="#dienst-wasmachine">Wasmachine</a></li>
-        <li><a href="#dienst-wasmachine">Droogkast</a></li>
-        <li><a href="#dienst-vaatwasser">Vaatwasser</a></li>
-        <li><a href="#dienst-koelkast">Koelkast</a></li>
-        <li><a href="#dienst-kookplaat">Oven &amp; Kookplaat</a></li>
-        <li><a href="#werkwijze">Hoe het werkt</a></li>
-        <li><a href="#tarieven">Tarieven</a></li>
-        <li><a href="#contact">Contact</a></li>
+        <li class="mobile-nav__group">
+          <button type="button" class="mobile-nav__toggle" data-nav-accordion aria-expanded="false" aria-controls="mnav-diensten">
+            Diensten <i class="bi bi-chevron-down" aria-hidden="true"></i>
+          </button>
+          <div class="mobile-nav__sub" id="mnav-diensten">
+            <ul>
+              <li><a href="#dienst-wasmachine" data-appliance="wasmachine"><span class="main-nav__icon"><img src="assets/images/appliances/washing-machine.webp" alt="" width="28" height="28" loading="lazy"></span>Wasmachine</a></li>
+              <li><a href="#dienst-wasmachine" data-appliance="droogkast"><span class="main-nav__icon"><img src="assets/images/appliances/dryer.webp" alt="" width="28" height="28" loading="lazy"></span>Droogkast</a></li>
+              <li><a href="#dienst-vaatwasser" data-appliance="vaatwasser"><span class="main-nav__icon"><img src="assets/images/appliances/dishwasher.webp" alt="" width="28" height="28" loading="lazy"></span>Vaatwasser</a></li>
+              <li><a href="#dienst-koelkast" data-appliance="koelkast"><span class="main-nav__icon"><img src="assets/images/appliances/fridge.webp" alt="" width="28" height="28" loading="lazy"></span>Koelkast</a></li>
+              <li><a href="#dienst-kookplaat" data-appliance="oven-kookplaat"><span class="main-nav__icon"><img src="assets/images/appliances/oven.webp" alt="" width="28" height="28" loading="lazy"></span>Oven &amp; Kookplaat</a></li>
+            </ul>
+          </div>
+        </li>
+        <li><a href="#tarieven" data-nav-fallback="#hero-tarieven">Tarieven</a></li>
+        <li><a href="https://www.repair-clinic.be/over-ons">Over ons</a></li>
+        <li><a href="https://www.repair-clinic.be/blogs">Blogs</a></li>
+        <li><a href="#contact" data-nav-fallback="https://www.repair-clinic.be/contact">Contact</a></li>
       </ul>
       <div class="mobile-nav__footer">
         <button type="button" class="btn-rc btn-rc--primary w-100" data-bs-toggle="modal" data-bs-target="#bookingModal">
@@ -251,7 +272,7 @@
 
       <!-- Trust strip. Copy from repair-clinic.be (hero) plus the warranty term. Dynamic: rates, warranty and Google score (config/CMS). -->
       <div class="container container-wide hero__trust-wrap">
-        <ul class="hero-trust" data-hero-item style="--i:6">
+        <ul class="hero-trust" id="hero-tarieven" data-hero-item style="--i:6">
           <li data-verify="Voorrijkost en tarief per 15 minuten bevestigen">
             <i class="bi bi-currency-euro" aria-hidden="true"></i>
             <span><strong>€60 voorrijkost</strong> daarna €14 per begonnen kwartier, excl. btw</span>

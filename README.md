@@ -38,6 +38,11 @@ Each section in `index.html` starts with a comment such as `SECTION: Hero (Blade
 
 ## Backend integration points
 
+### Navigation (header and mobile menu)
+- Items: Diensten (dropdown with Wasmachine, Droogkast, Vaatwasser, Koelkast, Oven & Kookplaat), Tarieven, Over ons, Blogs, Contact. Dropdown and mobile accordion logic: `initNavDropdowns()` in `main.js`.
+- Service and Tarieven/Contact links point to in-page anchors for the full page. While a target section is hidden (`hero-only`), `initAnchors()` falls back: a service link opens the booking modal with its `data-appliance` preselected, and `data-nav-fallback` names another anchor (`#hero-tarieven`, the trust strip) or URL.
+- Over ons, Blogs and the Contact fallback link to the live pages (repair-clinic.be/over-ons, /blogs, /contact). In Laravel, replace these with `route()` helpers.
+
 ### 1. Booking form (`#bookingForm`, `assets/js/booking.js`)
 - **The booking form is currently a demo.** After the input passes validation, the page shows a notice that nothing was sent. No data is transmitted, logged or stored: there is no fetch call, no localStorage and no cookies. The form also clears itself when the modal closes.
 - Field names: `appliance`, `name`, `postcode`, `phone`, `email`, `description`, `consent`.
