@@ -32,12 +32,12 @@
 /* 992 to 1199px: copy left, portrait photo bleeding off the right edge -- */
 @media (min-width: 992px) and (max-width: 1199.98px) {
   .hero__container { grid-template-columns: minmax(0, 52%); }
-  .hero__media { aspect-ratio: auto; width: 45%; }
-  .hero__image { object-position: 30% 100%; }
+  .hero__media { aspect-ratio: auto; width: 50%; }
+  .hero__image { object-position: 50% 100%; }
   .hero__media::after {
     background:
-      linear-gradient(90deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 22%),
-      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 12%);
+      linear-gradient(90deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 16%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 8%);
   }
 }
 
@@ -58,15 +58,15 @@
     grid-area: media;
     position: relative;
     inset: auto;
-    aspect-ratio: 2340 / 1450; /* full photo, no crop */
+    aspect-ratio: 1672 / 941; /* full photo, no crop */
     z-index: 0;
     height: auto;
     margin-inline: calc(var(--rc-gutter) * -1);
   }
   .hero__media::after {
     background:
-      linear-gradient(180deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 20%),
-      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 14%);
+      linear-gradient(180deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 10%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 8%);
   }
   .hero-services { grid-area: media; align-self: end; justify-self: start; max-width: 340px; margin-bottom: 1.5rem; }
   .hero-trust { grid-template-columns: repeat(3, minmax(0, 1fr)); } /* 3 + 3 */
@@ -166,11 +166,11 @@
   .hero__media {
     grid-area: 1 / 1 / 6 / 2;
     height: auto;
-    aspect-ratio: 1040 / 1512; /* whole photo, washer on the right */
+    aspect-ratio: 810 / 1177; /* whole photo, washer on the right */
   }
   .hero__media::after { /* localized cream behind the copy only, fading out above the washer */
     background:
-      linear-gradient(180deg, rgba(245, 240, 232, .8) 0%, rgba(245, 240, 232, .55) 26%, rgba(245, 240, 232, 0) 40%),
+      linear-gradient(180deg, rgba(245, 240, 232, .85) 0%, rgba(245, 240, 232, .72) 30%, rgba(245, 240, 232, 0) 44%), /* plant sits behind the copy */
       linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 6%);
   }
   .hero__call { grid-row: 6; justify-self: start; margin-top: 1rem; }

@@ -522,7 +522,7 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
   right: 0;
   bottom: 0;
   z-index: -1;
-  aspect-ratio: 2340 / 1450;
+  aspect-ratio: 1672 / 941;
   margin: 0;
 }
 .hero__media picture { display: contents; }
@@ -540,8 +540,8 @@ a { text-decoration: none; transition: color var(--rc-fast) ease; }
   inset: 0;
   pointer-events: none;
   background:
-    linear-gradient(90deg, var(--rc-cream) 0%, rgba(245, 240, 232, .7) 38%, rgba(245, 240, 232, 0) 54%),
-    linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 16%);
+    linear-gradient(90deg, var(--rc-cream) 0%, rgba(245, 240, 232, .35) 14%, rgba(245, 240, 232, 0) 34%), /* blends the photo edge; the wall itself is light */
+    linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 9%);
 }
 
 /* Trust chip */
