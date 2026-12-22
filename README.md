@@ -99,12 +99,11 @@ The palette is defined as CSS variables at the top of `assets/css/style.css`: ch
 
 ## Images and licences
 
-- **Hero photo** was supplied with the brief (1672 x 941, washer under a wooden shelf). It is served as WebP in four versions:
-  - `hero-appliance-wide.webp` (1672 x 941) and `hero-appliance-wide-1400.webp` (1400 x 788): the full frame, used from 1200px and on 576 to 991px.
-  - `hero-appliance-mobile.webp` (669 x 941): a crop around the washer, used on 992 to 1199px.
-  - `hero-appliance-phone.webp` (810 x 1177): a crop around the washer with a band of wall from the photo's left side added on top for the text overlay, used on phones.
+- **Hero photo** is the client-approved Option 2 (washer and dryer side by side, 1791 x 878). The original is kept as `assets/images/photos/hero-laundry.png.png` (not served). It is served as WebP through `<picture>`:
+  - `rc-hero-laundry-1791.webp`, `rc-hero-laundry-1400.webp` and `rc-hero-laundry-960.webp`: the full frame, from 576px.
+  - `rc-hero-laundry-phone.webp` (860 x 1008): a crop around both appliances with plain wall added on top for the text overlay, below 576px.
 
-  All four are served through `<picture>`. The old `hero-appliance.webp` (1040 x 1324) is no longer referenced. For sharper results on large retina screens, supply the original at 2400px or wider and regenerate the four files with the same crops.
+  Its size and position live in `assets/css/rc-hero.css`, scoped to `.rc-hero` on the hero section. To integrate elsewhere, copy the hero markup, that stylesheet and the four WebP files. Rollback: remove the `rc-hero` class and stylesheet link and point `<picture>` back to the previous `hero-appliance-*.webp` files, which are kept. For sharper results on large retina screens, supply the original at 2400px or wider and regenerate the files with the same crops.
 - **Hero only mode:** `<body class="hero-only">` hides every section except the header and hero (code is kept). Remove the class to restore the full page. Menu and footer anchors point to hidden sections until then.
 - **Hero copy** is shortened from the live repair-clinic.be hero and keeps every condition: repair first, replacement only when sensible, inspection costs deducted when the new appliance is bought through us, EUR 60 voorrijkost then EUR 14 per started quarter hour (excl. btw), no hidden costs, 24/24 en 7/7, heel België, "Bel nu, vandaag nog hersteld", Google 4.9. Rates and the Google score keep `data-verify` notes (the score should come from a live source). The warranty (4 to 12 months) and "82 reviews" from the earlier mock are not on the live hero and were left out.
 - **Photos and appliance icons** were cropped from the supplied design (Google Flow) as temporary images. They are low resolution (the hero is 654 px wide), so they look soft on large and retina screens. The technician's shirt logo is also AI-garbled. **Replace them with high-resolution originals or real company photos.** Keep the filenames and update the `width`/`height` attributes.
