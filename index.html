@@ -22,6 +22,7 @@
   <link rel="stylesheet" href="assets/css/style.css">
   <link rel="stylesheet" href="assets/css/animations.css">
   <link rel="stylesheet" href="assets/css/responsive.css">
+  <link rel="stylesheet" href="assets/css/rc-hero.css"><!-- hero background photo, scoped to .rc-hero -->
 </head>
 <!-- hero-only: temporary view for review. Remove the "hero-only" class to show every section again (nothing was deleted). -->
 <body class="hero-only">
@@ -150,7 +151,7 @@
     <!-- ===================================================================
          SECTION: Hero  (Blade: sections/hero.blade.php)
          =================================================================== -->
-    <section class="hero" aria-labelledby="hero-title">
+    <section class="hero rc-hero" aria-labelledby="hero-title">
       <!-- Stage: full width photo with the copy and the glass carousel on top of it -->
       <div class="hero__stage">
       <div class="container container-wide hero__container">
@@ -184,15 +185,14 @@
         </div>
 
         <!-- Photo layer (full width background from 1200px, right side panel from 992px, full bleed block below the copy on tablets; on phones it is one image hero under the header: heading, policy line and CTA on its wall, washer large on the right). The appliance stays on the right, clear of copy.
-             Photo: supplied with the brief (1672 x 941). Versions: wide (1672, 1400), 992 to 1199px crop, phone crop with wall added on top. -->
+             Photo: approved Option 2 (hero-laundry.png, 1791 x 878, original kept). Versions: wide (1791, 1400, 960) from 576px, phone crop with wall added on top below 576px. Frame ratios: rc-hero.css.
+             Rollback: previous hero-appliance-*.webp files are still in assets/images/photos/. -->
         <div class="hero__media">
           <picture>
-            <source media="(max-width: 575.98px)" srcset="assets/images/photos/hero-appliance-phone.webp" width="810" height="1177">
-            <source media="(min-width: 992px) and (max-width: 1199.98px)" srcset="assets/images/photos/hero-appliance-mobile.webp" width="669" height="941">
-            <img class="hero__image" src="assets/images/photos/hero-appliance-wide.webp"
-                 srcset="assets/images/photos/hero-appliance-wide-1400.webp 1400w, assets/images/photos/hero-appliance-wide.webp 1672w"
-                 sizes="100vw" width="1672" height="941"
-                 alt="Witte wasmachine onder een houten plank met een plant in een lichte wasruimte" fetchpriority="high" decoding="async">
+            <source media="(max-width: 575.98px)" srcset="assets/images/photos/rc-hero-laundry-phone.webp" width="860" height="1008">            <img class="hero__image" src="assets/images/photos/rc-hero-laundry-1791.webp"
+                 srcset="assets/images/photos/rc-hero-laundry-960.webp 960w, assets/images/photos/rc-hero-laundry-1400.webp 1400w, assets/images/photos/rc-hero-laundry-1791.webp 1791w"
+                 sizes="100vw" width="1791" height="878"
+                 alt="Witte wasmachine en droogkast naast elkaar onder een houten werkblad in een lichte wasruimte" fetchpriority="high" decoding="async">
           </picture>
         </div>
 

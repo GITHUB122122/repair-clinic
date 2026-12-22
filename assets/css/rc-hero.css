@@ -1,0 +1,63 @@
+/* ==========================================================================
+   Repair Clinic: hero background photo (approved Option 2, washer + dryer)
+   Scoped to .rc-hero, loaded after responsive.css. Only the photo frame
+   (size, position, edge blends) changes; layout, copy, header, glass card
+   and motion stay in the existing rules. Rollback: remove the rc-hero class
+   and this stylesheet, and restore the previous <picture> sources.
+   ========================================================================== */
+
+/* >= 1200px: the photo fills the whole stage, running under the translucent
+   header and behind the glass card (base rules: top/right/bottom 0, height of
+   the stage, width from the photo ratio). Only a subtle left blend stays for
+   the copy; the photo's own wall is light, so no top or bottom haze. */
+.rc-hero .hero__media { aspect-ratio: 1791 / 878; }
+.rc-hero .hero__image { object-position: 100% 50%; }
+.rc-hero .hero__media::after {
+  background:
+    linear-gradient(90deg, rgba(245, 240, 232, .55) 0%, rgba(245, 240, 232, .2) 18%, rgba(245, 240, 232, 0) 34%),
+    linear-gradient(0deg, rgba(245, 240, 232, .6) 0%, rgba(245, 240, 232, 0) 4%); /* seats the photo edge on the trust strip */
+}
+
+/* 992 to 1299px, and desktops narrower than 16:10 (for example 1366 x 1024):
+   at full height the two appliances would grow under the copy, so the photo
+   spans the full width at its own ratio from the stage bottom instead. Only
+   its top edge is blended into the wall colour above it. */
+@media (min-width: 992px) and (max-width: 1299.98px),
+       (min-width: 1200px) and (max-aspect-ratio: 1599/1000) {
+  .rc-hero .hero__media {
+    top: auto;
+    left: 0;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1791 / 878;
+  }
+  .rc-hero .hero__image { object-position: 100% 100%; }
+  .rc-hero .hero__media::after {
+    background:
+      linear-gradient(90deg, rgba(245, 240, 232, .55) 0%, rgba(245, 240, 232, .2) 18%, rgba(245, 240, 232, 0) 34%),
+      linear-gradient(180deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 10%),
+      linear-gradient(0deg, rgba(245, 240, 232, .6) 0%, rgba(245, 240, 232, 0) 4%);
+  }
+}
+
+/* < 992px: full bleed block below the copy, whole photo, no crop
+   (edge blends from responsive.css unchanged) */
+@media (max-width: 991.98px) {
+  .rc-hero .hero__media { aspect-ratio: 1791 / 878; }
+  .rc-hero .hero__media::after {
+    background:
+      linear-gradient(180deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 10%),
+      linear-gradient(0deg, var(--rc-cream) 0%, rgba(245, 240, 232, 0) 8%);
+  }
+}
+
+/* < 576px: phone crop, copy on the wall above the appliances. Lighter wash
+   than before, enough to keep the policy line clear of the plant leaves. */
+@media (max-width: 575.98px) {
+  .rc-hero .hero__media { aspect-ratio: 860 / 1008; }
+  .rc-hero .hero__media::after {
+    background:
+      linear-gradient(180deg, rgba(245, 240, 232, .55) 0%, rgba(245, 240, 232, .45) 30%, rgba(245, 240, 232, 0) 42%),
+      linear-gradient(0deg, rgba(245, 240, 232, .8) 0%, rgba(245, 240, 232, 0) 5%);
+  }
+}
